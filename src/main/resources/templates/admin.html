@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - RM Premium Tissue Industries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --surface: rgba(30, 41, 59, 0.7);
+            --surface-hover: rgba(30, 41, 59, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-color: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.1), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            box-sizing: border-box;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #a5b4fc, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .back-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-icon.orders { background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.1)); color: #818cf8; }
+        .stat-icon.customers { background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1)); color: #f472b6; }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+
+        .table-container {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(0,0,0,0.2);
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #e2e8f0;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .token-col {
+            font-family: monospace;
+            color: #a5b4fc;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .status-pending { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .status-delivered { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .status-badge::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .status-pending::before { background-color: #fbbf24; }
+        .status-delivered::before { background-color: #34d399; }
+
+        select {
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 0.875rem;
+            outline: none;
+            cursor: pointer;
+        }
+        select:focus {
+            border-color: var(--primary);
+        }
+
+        option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .export-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        
+        .daily-btn {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.4));
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .daily-btn:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(99, 102, 241, 0.6));
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .monthly-btn {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.4));
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+        .monthly-btn:hover {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.4), rgba(236, 72, 153, 0.6));
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .filter-btn {
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active-filter {
+            background: var(--primary) !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+        }
+        
+        .filter-btn:hover:not(.active-filter) {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toggle Switch Styling */
+        .switch input:checked + .slider {
+            background-color: var(--secondary) !important;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+        }
+        
+        .switch .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        .switch input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+        <div style="background: var(--surface); padding: 3rem; border-radius: 1.5rem; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-align: center;">
+            <h2 style="margin-bottom: 0.5rem; color: white;">Admin Login</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Please enter your administrator password</p>
+            <input type="password" id="adminPass" placeholder="Enter Password" style="width: 100%; padding: 0.8rem 1rem; border-radius: 0.75rem; border: 1px solid var(--border); background: rgba(0,0,0,0.2); color: white; margin-bottom: 1.5rem; outline: none; font-family: inherit;">
+            <button onclick="checkAdminPass()" style="width: 100%; padding: 0.8rem; background: var(--primary); color: white; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">Access Dashboard</button>
+            <p id="loginError" style="color: #ef4444; font-size: 0.8rem; margin-top: 1rem; display: none;">Incorrect password. Access denied.</p>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboardContent" style="display: none;">
+        <div class="header">
+            <h1>RM Premium Tissue Industries - Admin Control Panel</h1>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <a href="/admin/orders/export/daily" class="export-btn daily-btn" title="Export Daily Orders to Excel">
+                    📅 Export Daily Excel
+                </a>
+                <a href="/admin/orders/export/monthly" class="export-btn monthly-btn" title="Export Monthly Orders to Excel">
+                    📊 Export Monthly Excel
+                </a>
+                <a href="/" class="back-link">
+                    &larr; Back to Portal
+                </a>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon orders">📦</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalOrders">-</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon customers">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalCustomers">-</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; background: rgba(0,0,0,0.15); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 1rem;">
+                <h2 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: white;">Order Details</h2>
+                <div class="filter-group" style="display: flex; gap: 0.25rem; background: rgba(0,0,0,0.2); padding: 0.25rem; border-radius: 2rem; border: 1px solid var(--border);">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-btn active-filter">All Orders</button>
+                    <button onclick="setFilter('daily')" id="filter-daily" class="filter-btn">Daily (Today)</button>
+                    <button onclick="setFilter('monthly')" id="filter-monthly" class="filter-btn">Monthly (This Month)</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Token</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Order Date</th>
+                        <th>Delivery Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                            Loading data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Product Stock Manager Section -->
+        <div class="table-container" style="margin-top: 2.5rem; margin-bottom: 3rem;">
+            <div class="table-header-bar" style="padding: 1.25rem 1.5rem; background: rgba(0,0,0,0.15); border-bottom: 1px solid var(--border); display: flex; flex-direction: column;">
+                <h2 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: white;">Manage Product Stock</h2>
+                <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">Set products to "Out of Stock" to disable them on the customer catalog</p>
+            </div>
+            <div style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;" id="stockGrid">
+                <div style="color: var(--text-muted); padding: 1rem;">Loading products...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security check
+        const ADMIN_PASSWORD = "admin@rutik";
+
+        function checkAdminPass() {
+            const input = document.getElementById('adminPass').value;
+            const error = document.getElementById('loginError');
+            
+            if (input === ADMIN_PASSWORD) {
+                sessionStorage.setItem('adminAuthenticated', 'true');
+                showDashboard();
+            } else {
+                error.style.display = 'block';
+                document.getElementById('adminPass').value = '';
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            fetchDashboard();
+            fetchOrders();
+            fetchProductStock();
+        }
+
+        // Auto-login if session exists
+        window.onload = () => {
+            if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+                showDashboard();
+            }
+        };
+
+        async function fetchDashboard() {
+            try {
+                const res = await fetch('/admin/dashboard');
+                const data = await res.json();
+                
+                // Animate numbers
+                animateValue("totalOrders", 0, data.totalOrders, 1000);
+                animateValue("totalCustomers", 0, data.totalCustomers, 1000);
+            } catch (err) {
+                console.error('Error fetching dashboard stats', err);
+            }
+        }
+
+        function animateValue(id, start, end, duration) {
+            if (start === end) return;
+            var range = end - start;
+            var current = start;
+            var increment = end > start ? 1 : -1;
+            var stepTime = Math.abs(Math.floor(duration / range));
+            var obj = document.getElementById(id);
+            var timer = setInterval(function() {
+                current += increment;
+                obj.innerHTML = current;
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        let allOrdersList = [];
+        let currentFilter = 'all';
+
+        async function fetchOrders() {
+            try {
+                const res = await fetch('/admin/orders');
+                allOrdersList = await res.json();
+                renderOrders();
+            } catch (err) {
+                console.error('Error fetching orders', err);
+            }
+        }
+
+        function renderOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = '';
+            
+            let filteredOrders = allOrdersList;
+            const today = new Date();
+            const todayStr = today.toDateString();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+
+            if (currentFilter === 'daily') {
+                filteredOrders = allOrdersList.filter(order => {
+                    if (!order.orderDate) return false;
+                    const oDate = new Date(order.orderDate);
+                    return oDate.toDateString() === todayStr;
+                });
+            } else if (currentFilter === 'monthly') {
+                filteredOrders = allOrdersList.filter(order => {
+                    if (!order.orderDate) return false;
+                    const oDate = new Date(order.orderDate);
+                    return oDate.getMonth() === currentMonth && oDate.getFullYear() === currentYear;
+                });
+            }
+
+            if (filteredOrders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-muted);">No orders found for this view.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = '';
+
+            filteredOrders.forEach(order => {
+                const statusClass = order.deliveryStatus === 'DELIVERED' ? 'status-delivered' : 'status-pending';
+                const customer = order.customer || {};
+                const oDate = order.orderDate ? new Date(order.orderDate).toLocaleString() : 'N/A';
+                const dDate = order.deliveryDate ? new Date(order.deliveryDate).toLocaleString() : '-';
+                const tr = document.createElement('tr');
+                tr.style.animation = `fadeIn 0.3s ease-out forwards`;
+                tr.innerHTML = `
+                    <td style="color: var(--text-muted);">#${order.orderId}</td>
+                    <td><span class="token-col">${customer.tokenNumber || 'N/A'}</span></td>
+                    <td style="color: #6366f1; font-weight: 600;">
+                        ${order.productName || 'Premium Tissue'}
+                        ${order.reviewRating ? `
+                            <div style="margin-top: 0.35rem; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.15rem; background: rgba(251, 191, 36, 0.08); padding: 0.3rem 0.5rem; border-radius: 0.4rem; border: 1px solid rgba(251, 191, 36, 0.15); width: max-content; max-width: 220px;">
+                                <span style="color: #fbbf24; font-weight: 700; display: flex; align-items: center; gap: 0.15rem;">
+                                    ${'★'.repeat(order.reviewRating)}${'☆'.repeat(5 - order.reviewRating)}
+                                    <span style="font-size: 0.7rem; color: var(--text-muted); font-style: italic; font-weight: 400;">(${order.reviewRating}/5)</span>
+                                </span>
+                                ${order.reviewComment ? `<span style="color: var(--text-muted); font-style: italic; font-weight: 400; font-size: 0.75rem; white-space: normal; line-height: 1.3;">"${order.reviewComment}"</span>` : ''}
+                            </div>
+                        ` : ''}
+                    </td>
+                    <td>${order.tissueQuantity}</td>
+                    <td style="font-weight: 600;">$${order.totalPrice.toFixed(2)}</td>
+                    <td style="font-size: 0.8rem; color: var(--text-muted);">${oDate}</td>
+                    <td style="font-size: 0.8rem; color: var(--text-muted);">${dDate}</td>
+                    <td><span class="status-badge ${statusClass}">${order.deliveryStatus}</span></td>
+                    <td>
+                        <select onchange="updateStatus(${order.orderId}, this.value)">
+                            <option value="PENDING" ${order.deliveryStatus === 'PENDING' ? 'selected' : ''}>Pending</option>
+                            <option value="DELIVERED" ${order.deliveryStatus === 'DELIVERED' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-filter'));
+            document.getElementById(`filter-${filterType}`).classList.add('active-filter');
+            renderOrders();
+        }
+
+        async function updateStatus(orderId, status) {
+            try {
+                const res = await fetch(`/admin/order/status/${orderId}?status=${status}`, {
+                    method: 'PUT'
+                });
+                if (res.ok) {
+                    fetchOrders();
+                } else {
+                    alert('Failed to update status');
+                }
+            } catch (err) {
+                alert('Error updating status');
+            }
+        }
+
+        // Product stock manager code
+        const productsList = [
+            { id: 1, name: "Premium Facial Tissue Paper", category: "Facial Tissue" },
+            { id: 2, name: "Ultra Absorbent Kitchen Tissue Roll", category: "Kitchen Towels" },
+            { id: 3, name: "Soft Standard Toilet Roll", category: "Toilet Rolls" },
+            { id: 4, name: "Restaurant Table Napkins", category: "Napkins" },
+            { id: 5, name: "Commercial Jumbo Roll", category: "Jumbo Rolls" },
+            { id: 6, name: "Heavy Duty Industrial Wipes", category: "Industrial Tissue" },
+            { id: 7, name: "Premium Soft Napkin (24 x 24)", category: "Napkins" },
+            { id: 8, name: "Premium Soft Napkin (14 x 14)", category: "Napkins" },
+            { id: 9, name: "Premium Soft Napkin (20 x 20)", category: "Napkins" },
+            { id: 10, name: "Custom Logo Printed Napkins", category: "Customized Printing" }
+        ];
+
+        let productStockStatus = {};
+
+        async function fetchProductStock() {
+            try {
+                const res = await fetch('/admin/products/status');
+                const statuses = await res.json();
+                productStockStatus = {};
+                statuses.forEach(s => {
+                    productStockStatus[s.productId] = s.outOfStock;
+                });
+                renderStockManager();
+            } catch (err) {
+                console.error('Error fetching product stock statuses', err);
+            }
+        }
+
+        function renderStockManager() {
+            const grid = document.getElementById('stockGrid');
+            grid.innerHTML = '';
+
+            productsList.forEach(p => {
+                const isOutOfStock = productStockStatus[p.id] || false;
+                const card = document.createElement('div');
+                card.style.background = 'rgba(255,255,255,0.03)';
+                card.style.border = '1px solid var(--border)';
+                card.style.borderRadius = '1rem';
+                card.style.padding = '1.25rem';
+                card.style.display = 'flex';
+                card.style.justifyContent = 'space-between';
+                card.style.alignItems = 'center';
+                card.style.transition = 'all 0.3s ease';
+
+                if (isOutOfStock) {
+                    card.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                    card.style.background = 'rgba(239, 68, 68, 0.02)';
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <span style="font-size: 0.75rem; color: #a5b4fc; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 0.25rem;">${p.category}</span>
+                        <h4 style="margin: 0; font-size: 0.95rem; font-weight: 600; color: white;">${p.name}</h4>
+                        <span style="font-size: 0.8rem; margin-top: 0.5rem; display: inline-block; font-weight: 600; color: ${isOutOfStock ? '#f87171' : '#34d399'}">
+                            ${isOutOfStock ? '❌ OUT OF STOCK' : '✅ IN STOCK'}
+                        </span>
+                    </div>
+                    <div>
+                        <label class="switch" style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                            <input type="checkbox" ${isOutOfStock ? 'checked' : ''} onchange="toggleStock(${p.id}, this.checked)" style="opacity: 0; width: 0; height: 0;">
+                            <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); border: 1px solid var(--border); transition: .4s; border-radius: 24px;"></span>
+                        </label>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        async function toggleStock(productId, outOfStock) {
+            try {
+                const res = await fetch(`/admin/product/status/${productId}?outOfStock=${outOfStock}`, {
+                    method: 'POST'
+                });
+                if (res.ok) {
+                    fetchProductStock();
+                } else {
+                    alert('Failed to update stock status');
+                }
+            } catch (err) {
+                alert('Error updating stock status');
+            }
+        }
+
+        // Init logic moved to window.onload
+    </script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - RM Premium Tissue Industries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --surface: rgba(30, 41, 59, 0.7);
+            --surface-hover: rgba(30, 41, 59, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.1), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lang-selector { position: absolute; top: 1rem; right: 1rem; z-index: 100;}
+        .lang-selector select { background: rgba(15, 23, 42, 0.8); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.2); font-family: inherit; font-size: 0.875rem; cursor: pointer; outline: none; box-shadow: 0 4px 6px rgba(0,0,0,0.3);}
+        .lang-selector select option { background: #1e293b; color: white;}
+
+        .dashboard {
+            max-width: 1000px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #a5b4fc, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .back-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Token Entry Section */
+        .token-section {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+            max-width: 450px;
+            margin: 4rem auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-top: 6rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            color: white;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.6);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        button.submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Orders Grid */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            display: none;
+        }
+
+        .order-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .order-id {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #a5b4fc;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .status-delivered { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .order-details {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-invoice {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .btn-invoice:hover { background: rgba(99, 102, 241, 0.25); color: white; }
+
+        .btn-reorder {
+            background: linear-gradient(135deg, var(--secondary), #be185d);
+            color: white;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.2);
+        }
+        .btn-reorder:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+        .no-orders {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 3rem;
+            display: none;
+        }
+
+        /* WhatsApp Widget */
+        .wa-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+
+        .wa-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wa-widget:hover .wa-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .wa-item {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            white-space: nowrap;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .wa-item:hover {
+            background: #10b981;
+            border-color: #34d399;
+            transform: scale(1.05);
+        }
+
+        .wa-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.3s;
+            color: white;
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .star-rating {
+            transition: color 0.2s, transform 0.2s;
+        }
+        .star-rating:hover {
+            transform: scale(1.2);
+        }
+        .star-rating.active {
+            color: #fbbf24 !important;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-selector">
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </div>
+
+    <!-- WhatsApp Floating Widget -->
+    <div class="wa-widget">
+        <div class="wa-menu">
+            <a href="https://wa.me/919822994330?text=I%20want%20to%20get%20the%20price%20list" target="_blank" class="wa-item" id="waItem1">Get Price on WhatsApp</a>
+            <a href="https://wa.me/919822994330?text=Can%20you%20share%20the%20product%20catalog?" target="_blank" class="wa-item" id="waItem2">Share Catalog</a>
+            <a href="https://wa.me/919822994330?text=I%20need%20support%20from%20the%20sales%20team" target="_blank" class="wa-item" id="waItem3">Talk to Sales Team</a>
+        </div>
+        <button class="wa-btn">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.096-1.332-.118-.337-.11-1.071-.347-2.123-1.401-1.053-1.054-1.294-1.785-1.404-2.122-.112-.346-.062-.68.046-.921.109-.244.33-.524.544-.739.096-.096.223-.135.347-.135s.251 0 .332.016c.097.021.229-.021.36.294.136.326.46 1.123.501 1.206.042.083.069.181.015.289-.054.108-.083.175-.164.271-.083.096-.176.213-.248.293-.078.086-.16.182-.072.333.088.151.393.649.843 1.052.581.522 1.07.683 1.22.761.15.078.238.065.326-.035.088-.1.381-.444.484-.597.103-.153.206-.128.344-.076.138.053.874.412 1.025.488.15.076.25.114.286.177.037.063.037.362-.107.767z"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="dashboard" id="dashboard" style="display: none;">
+        <div class="header">
+            <h1 id="dbTitle">My Purchases</h1>
+            <a href="/" class="back-link" id="dbBack">&larr; Back to Portal</a>
+        </div>
+        
+        <div class="orders-grid" id="ordersGrid">
+            <!-- Orders injected here -->
+        </div>
+        <div class="no-orders" id="noOrders">
+            You haven't placed any orders yet.
+        </div>
+    </div>
+
+    <!-- Token Entry Section -->
+    <div class="token-section" id="tokenSection">
+        <h2 style="margin-top:0;" id="loginTitle">Customer Login</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;" id="loginSub">Enter your Token OR Mobile Number to track orders and reorder.</p>
+        <form id="tokenForm">
+            <div class="form-group">
+                <label id="inputLbl">Mobile Number or Token</label>
+                <input type="text" id="tokenInput" placeholder="e.g. 9876543210 or TKN-123" required>
+            </div>
+            <button type="submit" class="submit-btn" id="accBtn">Access Dashboard</button>
+        </form>
+        <div style="margin-top: 1.5rem;">
+            <a href="/" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: none;" id="portalLink">Go back to Portal</a>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.8); backdrop-filter: blur(8px); justify-content: center; align-items: center; z-index: 2000; font-family: 'Outfit', sans-serif;">
+        <div style="background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; padding: 2.5rem; width: 90%; max-width: 450px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0; font-size: 1.5rem; color: white;" id="modalReviewTitle">Submit Customer Review</h3>
+                <button onclick="closeReviewModal()" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.5rem;">&times;</button>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="margin-bottom: 0.5rem;" id="lblReviewRating">Rating</label>
+                <div style="display: flex; gap: 0.5rem; font-size: 2.5rem; cursor: pointer; color: var(--text-muted);" id="starRatingContainer">
+                    <span onclick="setRating(1)" class="star-rating" data-val="1">★</span>
+                    <span onclick="setRating(2)" class="star-rating" data-val="2">★</span>
+                    <span onclick="setRating(3)" class="star-rating" data-val="3">★</span>
+                    <span onclick="setRating(4)" class="star-rating" data-val="4">★</span>
+                    <span onclick="setRating(5)" class="star-rating" data-val="5">★</span>
+                </div>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label style="margin-bottom: 0.5rem;" id="lblReviewComment">Comments / Feedback</label>
+                <textarea id="reviewCommentInput" rows="4" style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; color: white; padding: 0.75rem; font-family: inherit; font-size: 0.95rem; resize: none; box-sizing: border-box;" placeholder="Share your experience..."></textarea>
+            </div>
+            <button onclick="submitReviewAction()" class="submit-btn" style="width: 100%;" id="btnSubmitReview">Submit Review</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                loginTitle: "Customer Login",
+                loginSub: "Enter your Token OR Mobile Number to track orders and reorder.",
+                inputLbl: "Mobile Number or Token",
+                inputPlc: "e.g. 9876543210 or TKN-123",
+                accBtn: "Access Dashboard",
+                portalLink: "Go back to Portal",
+                dbTitle: "My Purchases",
+                dbBack: "Back to Portal",
+                noOrders: "You haven't placed any orders yet.",
+                lblQty: "Quantity",
+                lblTotal: "Total",
+                btnInv: "Download Invoice",
+                btnReorder: "Reorder",
+                errFind: "Could not find customer or orders for this input.",
+                errFetch: "Error fetching dashboard data.",
+                reorderSuccess: "Reorder placed successfully!",
+                reorderFail: "Failed to place reorder.",
+                packsStr: "packs",
+                waItem1: "Get Price on WhatsApp",
+                waItem2: "Share Catalog",
+                waItem3: "Talk to Sales Team",
+                modalReviewTitle: "Submit Customer Review",
+                lblReviewRating: "Rating",
+                lblReviewComment: "Comments / Feedback",
+                btnSubmitReview: "Submit Review",
+                btnReview: "Write a Review",
+                reviewCommentPlc: "Share your experience with our premium tissue products...",
+                reviewSuccess: "Review submitted successfully!",
+                reviewFail: "Failed to submit review."
+            },
+            mr: {
+                loginTitle: "ग्राहक लॉगिन",
+                loginSub: "ऑर्डर ट्रॅक करण्यासाठी आणि पुन्हा ऑर्डर करण्यासाठी तुमचा टोकन किंवा मोबाईल क्रमांक प्रविष्ट करा.",
+                inputLbl: "मोबाईल क्रमांक किंवा टोकन",
+                inputPlc: "उदा. ९८७६५४३२१० किंवा TKN-123",
+                accBtn: "डॅशबोर्डवर जा",
+                portalLink: "पोर्टलवर परत जा",
+                dbTitle: "माझ्या ऑर्डर्स",
+                dbBack: "पोर्टलवर परत जा",
+                noOrders: "तुम्ही अद्याप कोणतीही ऑर्डर दिलेली नाही.",
+                lblQty: "संख्या",
+                lblTotal: "एकूण",
+                btnInv: "पावती डाउनलोड करा",
+                btnReorder: "पुन्हा ऑर्डर करा",
+                errFind: "या इनपुटसाठी ग्राहक किंवा ऑर्डर्स सापडल्या नाहीत.",
+                errFetch: "डॅशबोर्ड डेटा मिळवण्यात त्रुटी.",
+                reorderSuccess: "ऑर्डर यशस्वीरित्या दिली!",
+                reorderFail: "ऑर्डर देण्यात अयशस्वी.",
+                packsStr: "पॅक्स",
+                waItem1: "WhatsApp वर किंमत मिळवा",
+                waItem2: "कॅटलॉग शेअर करा",
+                waItem3: "विक्री टीमशी बोला",
+                modalReviewTitle: "ग्राहक पुनरावलोकन सादर करा",
+                lblReviewRating: "रेटिंग",
+                lblReviewComment: "अभिप्राय / प्रतिक्रिया",
+                btnSubmitReview: "पुनरावलोकन सादर करा",
+                btnReview: "पुनरावलोकन लिहा",
+                reviewCommentPlc: "आमच्या दर्जेदार उत्पादनांबद्दल तुमचे मत शेअर करा...",
+                reviewSuccess: "पुनरावलोकन यशस्वीरित्या सबमिट केले!",
+                reviewFail: "पुनरावलोकन सबमिट करण्यात अयशस्वी."
+            },
+            hi: {
+                loginTitle: "ग्राहक लॉगिन",
+                loginSub: "ऑर्डर ट्रैक करने और फिर से ऑर्डर करने के लिए अपना टोकन या मोबाइल नंबर दर्ज करें।",
+                inputLbl: "मोबाइल नंबर या टोकन",
+                inputPlc: "उदा. ९८७६५४३२१० या TKN-123",
+                accBtn: "डैशबोर्ड पर जाएं",
+                portalLink: "पोर्टल पर वापस जाएं",
+                dbTitle: "मेरी खरीदारी",
+                dbBack: "पोर्टल पर वापस जाएं",
+                noOrders: "आपने अभी तक कोई ऑर्डर नहीं दिया है।",
+                lblQty: "मात्रा",
+                lblTotal: "कुल",
+                btnInv: "इनवॉइस डाउनलोड करें",
+                btnReorder: "पुनः ऑर्डर करें",
+                errFind: "इस इनपुट के लिए ग्राहक या ऑर्डर नहीं मिले।",
+                errFetch: "डैशबोर्ड डेटा प्राप्त करने में त्रुटि।",
+                reorderSuccess: "ऑर्डर सफलतापूर्वक दिया गया!",
+                reorderFail: "ऑर्डर देने में विफल।",
+                packsStr: "पैक",
+                waItem1: "WhatsApp पर कीमत प्राप्त करें",
+                waItem2: "कैटलॉग साझा करें",
+                waItem3: "बिक्री टीम से बात करें",
+                modalReviewTitle: "ग्राहक समीक्षा सबमिट करें",
+                lblReviewRating: "रेटिंग",
+                lblReviewComment: "फीडबैक / समीक्षा",
+                btnSubmitReview: "समीक्षा सबमिट करें",
+                btnReview: "समीक्षा लिखें",
+                reviewCommentPlc: "हमारे प्रीमियम उत्पादों के बारे में अपना अनुभव साझा करें...",
+                reviewSuccess: "समीक्षा सफलतापूर्वक सबमिट की गई!",
+                reviewFail: "समीक्षा सबमिट करने में विफल."
+            }
+        };
+
+        window.currentLang = 'en';
+
+        function changeLanguage(lang) {
+            window.currentLang = lang;
+            const t = translations[lang];
+            
+            document.getElementById('loginTitle').innerText = t.loginTitle;
+            document.getElementById('loginSub').innerText = t.loginSub;
+            document.getElementById('inputLbl').innerText = t.inputLbl;
+            document.getElementById('tokenInput').placeholder = t.inputPlc;
+            document.getElementById('accBtn').innerText = t.accBtn;
+            document.getElementById('portalLink').innerText = t.portalLink;
+            document.getElementById('dbTitle').innerText = t.dbTitle;
+            document.getElementById('dbBack').innerHTML = `&larr; ` + t.dbBack;
+            document.getElementById('noOrders').innerText = t.noOrders;
+
+            document.getElementById('waItem1').innerText = t.waItem1;
+            document.getElementById('waItem2').innerText = t.waItem2;
+            document.getElementById('waItem3').innerText = t.waItem3;
+
+            // Update Review Modal static texts
+            if (document.getElementById('modalReviewTitle')) {
+                document.getElementById('modalReviewTitle').innerText = t.modalReviewTitle;
+                document.getElementById('lblReviewRating').innerText = t.lblReviewRating;
+                document.getElementById('lblReviewComment').innerText = t.lblReviewComment;
+                document.getElementById('btnSubmitReview').innerText = t.btnSubmitReview;
+                document.getElementById('reviewCommentInput').placeholder = t.reviewCommentPlc;
+            }
+
+            // Update rendered order cards
+            document.querySelectorAll('.detail-label.qty').forEach(el => el.innerText = t.lblQty);
+            document.querySelectorAll('.detail-label.total').forEach(el => el.innerText = t.lblTotal);
+            document.querySelectorAll('.btn-invoice').forEach(el => el.innerText = t.btnInv);
+            document.querySelectorAll('.btn-reorder').forEach(el => el.innerText = t.btnReorder);
+            document.querySelectorAll('.btn-review').forEach(el => el.innerText = t.btnReview);
+            document.querySelectorAll('.packs-span').forEach(el => el.innerText = " " + t.packsStr);
+        }
+
+        let currentToken = '';
+
+        document.getElementById('tokenForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const inputVal = document.getElementById('tokenInput').value.trim();
+            if (!inputVal) return;
+            
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = '...';
+            
+            try {
+                let resolvedToken = inputVal;
+                
+                // If it looks like a mobile number (no letters), fetch customer token first
+                if (!/[a-zA-Z]/.test(inputVal) && inputVal.length >= 8) {
+                    const custRes = await fetch(`/customer/mobile/${inputVal}`);
+                    if (custRes.ok) {
+                        const cust = await custRes.json();
+                        resolvedToken = cust.tokenNumber;
+                    }
+                }
+
+                const res = await fetch(`/order/customer/${resolvedToken}`);
+                if (res.ok) {
+                    const orders = await res.json();
+                    currentToken = resolvedToken;
+                    document.getElementById('tokenSection').style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'block';
+                    renderOrders(orders);
+                } else {
+                    alert(translations[window.currentLang].errFind);
+                }
+            } catch (err) {
+                alert(translations[window.currentLang].errFetch);
+            } finally {
+                btn.innerText = originalText;
+            }
+        });
+
+        function renderOrders(orders) {
+            const grid = document.getElementById('ordersGrid');
+            const noOrders = document.getElementById('noOrders');
+            const t = translations[window.currentLang];
+            
+            grid.innerHTML = '';
+            
+            if (orders.length === 0) {
+                grid.style.display = 'none';
+                noOrders.style.display = 'block';
+                return;
+            }
+            
+            grid.style.display = 'grid';
+            noOrders.style.display = 'none';
+
+            orders.sort((a,b) => b.orderId - a.orderId).forEach(order => {
+                const statusClass = order.deliveryStatus === 'DELIVERED' ? 'status-delivered' : 'status-pending';
+                
+                let reviewHtml = '';
+                if (order.deliveryStatus === 'DELIVERED') {
+                    if (order.reviewRating) {
+                        reviewHtml = `
+                            <div style="padding-top: 0.75rem; border-top: 1px dashed rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 0.25rem;">
+                                <div style="color: #fbbf24; font-size: 1.1rem; display: flex; align-items: center; gap: 0.25rem;">
+                                    ${'★'.repeat(order.reviewRating)}${'☆'.repeat(5 - order.reviewRating)}
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); font-style: italic;">(Reviewed)</span>
+                                </div>
+                                ${order.reviewComment ? `<div style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.4;">"${order.reviewComment}"</div>` : ''}
+                            </div>
+                        `;
+                    } else {
+                        reviewHtml = `
+                            <button class="btn-action btn-review" onclick='openReviewModal(${order.orderId})' style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; width: 100%; box-sizing: border-box;">
+                                ${t.btnReview}
+                            </button>
+                        `;
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = 'order-card';
+                card.innerHTML = `
+                    <div class="order-header">
+                        <div class="order-id">#${order.orderId}</div>
+                        <div class="status-badge ${statusClass}">${order.deliveryStatus}</div>
+                    </div>
+                    <div class="order-details">
+                        <div class="detail-item">
+                            <span class="detail-label qty">${t.lblQty}</span>
+                            <span class="detail-value">${order.tissueQuantity}<span class="packs-span"> ${t.packsStr}</span></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label total">${t.lblTotal}</span>
+                            <span class="detail-value">$${order.totalPrice.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    ${reviewHtml ? `<div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.25rem;">${reviewHtml}</div>` : ''}
+                    <div class="order-actions">
+                        <button class="btn-action btn-invoice" onclick='downloadInvoice(${JSON.stringify(order)})'>${t.btnInv}</button>
+                        <button class="btn-action btn-reorder" onclick="reorder(${order.tissueQuantity}, ${order.totalPrice})">${t.btnReorder}</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        async function reorder(qty, price) {
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = '...';
+
+            const payload = {
+                tokenNumber: currentToken,
+                tissueQuantity: qty,
+                totalPrice: price
+            };
+
+            const t = translations[window.currentLang];
+
+            try {
+                const res = await fetch('/order/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    alert(t.reorderSuccess);
+                    const fetchRes = await fetch(`/order/customer/${currentToken}`);
+                    const newOrders = await fetchRes.json();
+                    renderOrders(newOrders);
+                } else {
+                    alert(t.reorderFail);
+                }
+            } catch (e) {
+                alert(t.reorderFail);
+            } finally {
+                btn.innerText = originalText;
+            }
+        }
+
+        function downloadInvoice(order) {
+            const customerName = order.customer ? order.customer.name : 'Valued Customer';
+            const date = new Date().toLocaleDateString();
+            
+            const invoiceText = `
+========================================
+      RM PREMIUM TISSUE INDUSTRIES      
+========================================
+               INVOICE                  
+========================================
+
+Order ID:      #\${order.orderId}
+Date:          \${date}
+Customer:      \${customerName}
+Status:        \${order.deliveryStatus}
+
+----------------------------------------
+ITEM                           PRICE    
+----------------------------------------
+Premium Tissue Packs (x\${order.tissueQuantity})    $\${order.totalPrice.toFixed(2)}
+
+========================================
+TOTAL:                         $\${order.totalPrice.toFixed(2)}
+========================================
+Thank you for your purchase!
+\`;
+
+            const blob = new Blob([invoiceText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = \`Invoice_Order_\${order.orderId}.txt\`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // --- CUSTOMER REVIEWS FUNCTIONALITY ---
+        let currentReviewOrderId = null;
+        let currentReviewRating = 5;
+
+        function openReviewModal(orderId) {
+            currentReviewOrderId = orderId;
+            currentReviewRating = 5;
+            setRating(5);
+            document.getElementById('reviewCommentInput').value = '';
+            document.getElementById('reviewModal').style.display = 'flex';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
+        }
+
+        function setRating(rating) {
+            currentReviewRating = rating;
+            const stars = document.querySelectorAll('.star-rating');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        async function submitReviewAction() {
+            if (!currentReviewOrderId) return;
+            const comment = document.getElementById('reviewCommentInput').value.trim();
+            const btn = document.getElementById('btnSubmitReview');
+            const originalText = btn.innerText;
+            btn.innerText = '...';
+
+            const t = translations[window.currentLang];
+
+            try {
+                const res = await fetch(`/order/review/${currentReviewOrderId}?rating=${currentReviewRating}&comment=${encodeURIComponent(comment)}`, {
+                    method: 'POST'
+                });
+
+                if (res.ok) {
+                    alert(t.reviewSuccess);
+                    closeReviewModal();
+                    // Refresh orders
+                    const fetchRes = await fetch(`/order/customer/${currentToken}`);
+                    const newOrders = await fetchRes.json();
+                    renderOrders(newOrders);
+                } else {
+                    alert(t.reviewFail);
+                }
+            } catch (err) {
+                alert(t.reviewFail);
+            } finally {
+                btn.innerText = originalText;
+            }
+        }
+    </script>
+</body>
+</html>

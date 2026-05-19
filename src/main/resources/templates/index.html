@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Premium Tissue Industries - Premium Soft Tissue & Hygiene Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-color: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3%; /* Reduced horizontal padding to push logo closer to the left corner edge */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem; 
+            transition: transform 0.3s ease;
+            margin-right: auto; /* Absolute magic that creates a gorgeous expansive space pushing navigation links and buttons to the right! */
+        }
+        .logo:hover { transform: scale(1.02); }
+        .logo span { background: linear-gradient(135deg, #1e3b8b 0%, #2563eb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.02em; }
+        .logo-icon { background: linear-gradient(135deg, var(--primary), #06b6d4); padding: 0.5rem; border-radius: 0.5rem; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);}
+
+        .nav-links { display: flex; gap: 2.2rem; margin-right: 3rem; }
+        .nav-links a {
+            position: relative;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+            padding: 0.25rem 0;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(135deg, var(--primary), #06b6d4);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2px;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-btns { display: flex; gap: 1rem; align-items: center; }
+        .btn-outline {
+            border: 1.5px solid rgba(37, 99, 235, 0.25);
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.55);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: white;
+            color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+        }
+        .btn-solid {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: white;
+            padding: 0.6rem 1.6rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+            font-size: 0.9rem;
+        }
+        .btn-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        }
+
+        /* Premium Background Ambient Glow Orbs */
+        .ambient-glow-1 {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .ambient-glow-2 {
+            position: absolute;
+            top: 200px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(6, 182, 212, 0) 70%);
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 15s infinite alternate ease-in-out;
+        }
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(50px) scale(1.1); }
+        }
+
+        /* High-End Technical Grid Overlay */
+        .hero-grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center top;
+            mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 12rem 5% 6rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 0 0 1.5rem 0;
+            background: linear-gradient(135deg, #1e3b8b 0%, #2563eb 40%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+            animation: fadeInUp 1s ease-out;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default;
+        }
+        .hero h1:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin: 0 0 3rem 0;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .btn-large { padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 3rem; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s;}
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4); }
+        .btn-glass { background: white; border: 1px solid var(--border); color: var(--primary); box-shadow: 0 4px 20px rgba(0,0,0,0.05);}
+        .btn-glass:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; margin: 0 0 1rem 0; color: #1e3a8a; }
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;}
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            background: rgba(37, 99, 235, 0.1);
+            width: 80px; height: 80px;
+            align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+
+        .feature-card h3 { font-size: 1.5rem; margin: 0 0 1rem 0; color: #1e3a8a;}
+        .feature-card p { color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+        /* Showcase Gallery */
+        .showcase-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08) !important;
+            border-color: rgba(37, 99, 235, 0.1) !important;
+        }
+        .showcase-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Manufacturing & Supply */
+        .split-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 8rem auto;
+            padding: 0 5%;
+        }
+
+        .split-content { flex: 1; }
+        .split-content h2 { font-size: 2.5rem; margin: 0 0 1.5rem 0; line-height: 1.2; color: #1e3a8a;}
+        .split-content p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; }
+        .split-content ul { list-style: none; padding: 0; margin: 0 0 2rem 0; }
+        .split-content li { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--text-main); font-weight: 500;}
+        .split-content li svg { color: var(--primary); }
+
+        .split-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .visual-box {
+            width: 100%;
+            height: 400px;
+            background: white;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reverse { flex-direction: row-reverse; }
+
+        /* Calculator Section */
+        .calculator-section {
+            padding: 6rem 5%;
+            background: rgba(37, 99, 235, 0.02);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .calc-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .calc-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .calc-group label { font-weight: 500; color: #1e3a8a; font-size: 0.95rem; }
+        .calc-group input, .calc-group select {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-main);
+            background: var(--bg-color);
+            transition: border-color 0.3s;
+        }
+        .calc-group input:focus, .calc-group select:focus { border-color: var(--primary); }
+        .calc-result {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(16, 185, 129, 0.05));
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px dashed var(--primary);
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .calc-result h3 { margin: 0 0 0.5rem 0; color: #1e3a8a; font-size: 1.5rem;}
+        .calc-result p { margin: 0; color: var(--text-muted); }
+
+        /* Testimonials */
+        .testimonials { padding: 6rem 5%; background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);}
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .testi-card { background: var(--bg-color); padding: 2rem; border-radius: 1.5rem; border: 1px solid var(--border); transition: transform 0.3s;}
+        .testi-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05);}
+        .stars { color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem; }
+        .testi-text { font-style: italic; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
+        .testi-author { font-weight: 600; color: #1e3a8a; display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 5%;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: var(--primary);
+            padding: 5rem 2rem;
+            border-radius: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            color: white;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); pointer-events: none;
+        }
+
+        .cta-box h2 { font-size: 3rem; margin: 0 0 1.5rem 0; color: white;}
+        .cta-box p { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin: 0 0 3rem 0; }
+        
+        .cta-box .btn-primary { background: white; color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .cta-box .btn-primary:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+        .cta-box .btn-glass { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: white; }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            background: white;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Chatbot Widget */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.3s;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transform-origin: bottom left;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; color: white;}
+        .chat-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem; }
+
+        .chat-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--bg-color);
+        }
+
+        .msg { max-width: 80%; padding: 0.75rem 1rem; border-radius: 1rem; font-size: 0.9rem; line-height: 1.4; animation: fadeInUp 0.3s ease-out;}
+        .msg-bot { background: white; color: var(--text-main); border-bottom-left-radius: 0; align-self: flex-start; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.02);}
+        .msg-user { background: var(--primary); color: white; border-bottom-right-radius: 0; align-self: flex-end; box-shadow: 0 2px 10px rgba(37,99,235,0.2);}
+
+        .chat-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem 1rem;
+            background: var(--bg-color);
+        }
+
+        .chip {
+            background: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 2rem;
+            color: var(--text-main);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .chat-input input:focus { border-color: var(--primary); }
+
+        .chat-input button {
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .chat-input button:hover { background: var(--primary-hover); }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            border-bottom-left-radius: 0;
+            gap: 4px;
+        }
+
+        .typing-indicator span {
+            width: 6px; height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .split-section { flex-direction: column; text-align: center; }
+            .split-content li { justify-content: center; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .btn-large { justify-content: center; }
+            footer > div:first-child {
+                grid-template-columns: 1fr !important;
+                gap: 2.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo" style="display: flex; align-items: center; gap: 1rem;">
+            <img src="/images/logo.png" alt="RM Premium Tissue Industries Logo" style="height: 70px; width: auto; object-fit: contain; transition: transform 0.3s ease;">
+            <span style="font-weight: 800; font-size: 1.5rem; background: linear-gradient(135deg, #1e3b8b 0%, #2563eb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.02em;">RM Premium Tissue Industries</span>
+        </a>
+        <div class="nav-links">
+            <a href="#about" id="navAbout">About</a>
+            <a href="#features" id="navFeatures">Features</a>
+            <a href="#testimonials" id="navTesti">Testimonials</a>
+            <a href="/catalog" id="navCatalog">Catalog</a>
+        </div>
+        <div class="nav-btns">
+            <select id="langSelect" onchange="changeLanguage(this.value)" style="padding: 0.5rem 1.25rem; border-radius: 2rem; border: 1.5px solid rgba(37, 99, 235, 0.25); background: rgba(255, 255, 255, 0.6); color: var(--primary); font-family: inherit; font-size: 0.9rem; cursor: pointer; outline: none; font-weight: 700; margin-right: 0.5rem; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.04);">
+                <option value="en">English</option>
+                <option value="mr">मराठी</option>
+                <option value="hi">हिंदी</option>
+            </select>
+            <a href="/download-catalog" target="_blank" class="btn-outline" id="btnDownloadPdf" style="border-color: #475569; color: #475569; display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span id="txtPdfBtn">PDF</span>
+            </a>
+            <a href="/portal" class="btn-outline" id="btnPartnerLogin">Partner Login</a>
+            <a href="/bulk-order" class="btn-solid" id="btnBulkOrders">Bulk Orders</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-grid-overlay"></div>
+        <div class="ambient-glow-1"></div>
+        <div class="ambient-glow-2"></div>
+        <div class="tagline-badge" id="taglineBadge" style="margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37, 99, 235, 0.1); border: 1.5px solid rgba(37, 99, 235, 0.2); padding: 0.5rem 1.25rem; border-radius: 2rem; color: var(--primary); font-weight: 600; font-size: 0.95rem; transition: opacity 0.5s ease-in-out; z-index: 2;">
+            ✨ <span id="activeTagline" style="transition: opacity 0.4s ease-in-out;">Softness You Can Trust</span>
+        </div>
+        <h1 id="heroTitle">RM Premium Tissue Industries</h1>
+        <h2 id="heroSub">Premium Soft Tissue Products</h2>
+        <p id="heroText">Experience the perfect balance of softness, strength, and sustainability. We are India's leading manufacturer of premium hygiene solutions for retail, commercial, and industrial needs.</p>
+        <div class="hero-btns">
+            <a href="/catalog" class="btn-large btn-primary">
+                <span id="txtExploreCatalogBtn">Explore Catalog</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="/portal" class="btn-large btn-glass">
+                <span id="txtCustPortalBtn">Customer Portal</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+        <div class="section-header">
+            <h2 id="featSectionTitle">Why Choose Us?</h2>
+            <p id="featSectionSub">We deliver uncompromising quality using state-of-the-art machinery and sustainably sourced materials.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3 id="feat1Title">100% Virgin Pulp</h3>
+                <p id="feat1Text">Our premium range is crafted from 100% pure virgin pulp, ensuring maximum softness and superior absorbency without harsh chemicals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 id="feat2Title">Dermatologically Tested</h3>
+                <p id="feat2Text">Safe for all skin types. Our facial tissues undergo rigorous testing to ensure they are hypoallergenic and ultra-gentle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 id="feat3Title">Rapid Disintegration</h3>
+                <p id="feat3Text">Engineered for modern plumbing, our toilet rolls dissolve rapidly to prevent clogging while maintaining strength during use.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brand Identity & Presentation Showcase -->
+    <div class="brand-showcase-section" id="brandShowcase" style="padding: 6rem 2rem; background: linear-gradient(180deg, var(--bg-main) 0%, rgba(37, 99, 235, 0.02) 50%, var(--bg-main) 100%);">
+        <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
+            <h2 id="brandShowcaseTitle" style="font-size: 2.5rem; font-weight: 800; color: #1e3a8a; margin-bottom: 1rem; letter-spacing: -0.02em;">Our Brand Identity & Premium Presentation</h2>
+            <p id="brandShowcaseSub" style="color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Take a look at our premium corporate identity, official marketing poster, and state-of-the-art sustainable packaging design.</p>
+        </div>
+        
+        <div class="brand-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto;">
+            <!-- Visiting Card Card -->
+            <div class="showcase-card" style="background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column;">
+                <div style="position: relative; overflow: hidden; aspect-ratio: 1.6 / 1;">
+                    <img src="/images/visiting-card.jpg" alt="RM Premium Tissue Business Card" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+                </div>
+                <div style="padding: 1.75rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;" id="showcaseLabel1">Corporate Identity</span>
+                        <h3 style="font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;" id="showcaseTitle1">Official Visiting Card</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;" id="showcaseText1">Our beautifully embossed corporate business card, reflecting elite corporate standards and professional executive outreach.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Poster Card -->
+            <div class="showcase-card" style="background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column;">
+                <div style="position: relative; overflow: hidden; aspect-ratio: 1.6 / 1;">
+                    <img src="/images/poster.jpg" alt="RM Premium Tissue Shop Poster" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+                </div>
+                <div style="padding: 1.75rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;" id="showcaseLabel2">Visual Branding</span>
+                        <h3 style="font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;" id="showcaseTitle2">Storefront Poster & Billboard</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;" id="showcaseText2">Our signature retail visual banner, designed to capture customer interest with stunning presentation of premium softness.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Packaging Card -->
+            <div class="showcase-card" style="background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column;">
+                <div style="position: relative; overflow: hidden; aspect-ratio: 1.6 / 1;">
+                    <img src="/images/packaging.jpg" alt="RM Premium Tissue Packaging Design" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+                </div>
+                <div style="padding: 1.75rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;" id="showcaseLabel3">Product Design</span>
+                        <h3 style="font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;" id="showcaseTitle3">Premium Eco-Friendly Packaging</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;" id="showcaseText3">Our biodegradable, elegantly crafted packaging box and wrap design that meets hygiene standards with complete eco-responsibility.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="split-section" id="about">
+        <div class="split-content">
+            <h2 id="split1Title">Eco-Friendly Manufacturing</h2>
+            <p id="split1Text">We believe in hygiene without harming the planet. Our state-of-the-art manufacturing facility operates on green principles, utilizing energy-efficient processes and zero liquid discharge systems.</p>
+            <ul>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split1_li1">FSC® Certified Sourcing</span></li>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split1_li2">Biodegradable Packaging Options</span></li>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split1_li3">40% Reduced Carbon Footprint</span></li>
+            </ul>
+            <a href="/portal" class="btn-outline" style="margin-top: 1rem; display: inline-block;"><span id="split1_btn">Learn More</span></a>
+        </div>
+        <div class="split-visual">
+            <div class="visual-box">
+                🏭
+            </div>
+        </div>
+    </div>
+
+    <div class="split-section reverse">
+        <div class="split-content">
+            <h2 id="split2Title">Wholesale Supply Across India</h2>
+            <p id="split2Text">From 5-star hotel chains to massive corporate offices and retail networks, we have the logistical capacity to deliver high-volume orders anywhere in India with zero delays.</p>
+            <ul>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split2_li1">Pan-India Distribution Network</span></li>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split2_li2">Real-time Order Tracking</span></li>
+                <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg> <span id="split2_li3">Dedicated Account Managers</span></li>
+            </ul>
+            <a href="/portal" class="btn-outline" style="margin-top: 1rem; display: inline-block;"><span id="split2_btn">Partner With Us</span></a>
+        </div>
+        <div class="split-visual">
+            <div class="visual-box">
+                🚚
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator-section" id="calculator">
+        <div class="section-header">
+            <h2 id="calcTitle">Smart Consumption Calculator</h2>
+            <p id="calcSub">Unsure of your bulk order size? Enter your details below to get an AI-estimated monthly tissue requirement.</p>
+        </div>
+        <div class="calc-container">
+            <div class="calc-grid">
+                <div class="calc-group">
+                    <label id="lblCalcEmp">Number of Employees (Offices)</label>
+                    <input type="number" id="calcEmp" min="0" placeholder="e.g. 50">
+                </div>
+                <div class="calc-group">
+                    <label id="lblCalcRooms">Number of Hotel Rooms</label>
+                    <input type="number" id="calcRooms" min="0" placeholder="e.g. 100">
+                </div>
+                <div class="calc-group" style="grid-column: 1 / -1;">
+                    <label id="lblCalcUsage">Daily Usage Scale</label>
+                    <select id="calcUsage">
+                        <option value="0.7" id="optCalcLow">Light (Low Footfall)</option>
+                        <option value="1.0" id="optCalcMed" selected>Moderate (Standard)</option>
+                        <option value="1.5" id="optCalcHigh">Heavy (High Footfall/Premium)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-solid" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 1rem; cursor: pointer;" onclick="calculateTissue()"><span id="btnCalculate">Calculate Requirement</span></button>
+
+            <div class="calc-result" id="calcResult" style="margin-top: 2rem;">
+                <h3 id="calcResultTitle">Estimated Monthly Requirement</h3>
+                <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary); margin: 1rem 0;" id="calcOutput"></p>
+                <p><span id="calcResultSub1">Based on these estimates, we recommend placing a wholesale order. </span><a href="/bulk-order" style="color: var(--primary); font-weight: 600; text-decoration: none;" id="calcResultSub2">Go to Bulk Orders &rarr;</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2 id="testiTitle">Trusted by the Best</h2>
+            <p id="testiSub">See what our commercial partners and institutions have to say about our products.</p>
+        </div>
+        <div class="testi-grid">
+            <!-- Hotel -->
+            <div class="testi-card">
+                <div class="stars" id="testi1Stars">★★★★★</div>
+                <div class="testi-text" id="testi1Text">"We shifted our entire hotel chain's hygiene supply to RM Premium Tissue Industries. The luxury toilet rolls and facial tissues match our 5-star standards perfectly."</div>
+                <div class="testi-author">
+                    <div class="author-avatar" style="background: #eab308;">H</div>
+                    <div>
+                        <div style="font-weight: 700;" id="testi1Author">Taj Grand Hotels</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);" id="testi1Role">Procurement Manager</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Restaurant -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text" id="testi2Text">"Their kitchen towels have incredible absorbency. Our restaurant staff prefers these over any other brand for heavy-duty kitchen cleaning."</div>
+                <div class="testi-author">
+                    <div class="author-avatar" style="background: #f97316;">R</div>
+                    <div>
+                        <div style="font-weight: 700;" id="testi2Author">Spice Route Dining</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);" id="testi2Role">Restaurant Owner</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Office -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text" id="testi3Text">"We supply M-Fold hand towels to over 20 corporate office floors. The cost-efficiency and quality have significantly reduced our monthly budget."</div>
+                <div class="testi-author">
+                    <div class="author-avatar" style="background: #3b82f6;">O</div>
+                    <div>
+                        <div style="font-weight: 700;" id="testi3Author">TechPark Corporate</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);" id="testi3Role">Facility Head</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hospital -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text" id="testi4Text">"Hygiene is our top priority. We rely completely on their dermatologically tested virgin pulp products for our patient wards and ICUs."</div>
+                <div class="testi-author">
+                    <div class="author-avatar" style="background: #10b981;">+</div>
+                    <div>
+                        <div style="font-weight: 700;" id="testi4Author">CityCare Hospital</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);" id="testi4Role">Chief Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <div class="cta-box">
+            <h2 id="ctaTitle">Ready to Upgrade Your Hygiene Supply?</h2>
+            <p id="ctaText">Get instant wholesale pricing and manage bulk orders digitally through our smart portal.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/bulk-order" class="btn-large btn-primary"><span id="ctaBtnBulk">Start Bulk Order</span></a>
+                <a href="/portal" class="btn-large btn-glass"><span id="ctaBtnPortal">Go to Portal</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Floating Widget -->
+    <div class="chatbot-widget">
+        <button class="chat-btn" id="chatOpenBtn">🤖</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3 id="chatHeaderTitle">🤖 AI Assistant</h3>
+                <button class="chat-close" id="chatCloseBtn">&times;</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="msg msg-bot" id="chatWelcomeMsg">Hello! I'm your AI Assistant. How can I help you today?</div>
+                <div class="typing-indicator" id="typingIndicator">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="chat-chips" id="chatChips">
+                <button class="chip" onclick="sendPredefined('Price inquiry')" id="chipPrice">Price inquiry</button>
+                <button class="chip" onclick="sendPredefined('What is the MOQ?')" id="chipMOQ">What is the MOQ?</button>
+                <button class="chip" onclick="sendPredefined('Delivery time')" id="chipDelivery">Delivery time</button>
+                <button class="chip" onclick="sendPredefined('Product suggestions')" id="chipProducts">Product suggestions</button>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMsg()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919822994330?text=Hi! I am interested in your tissue products." class="whatsapp-float" target="_blank">
+        <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.591 1.399-4.591 4.01 0 1.076.354 2.123.997 2.957l-.647 2.138 2.246-.626c.712.409 1.488.621 2.269.621 2.32 0 4.587-1.401 4.587-4.01 0-2.613-2.267-4.09-4.861-4.09zm.003 7.394c-.622 0-1.221-.192-1.733-.554l-.123-.086-1.284.358.37-1.22-.1-.164c-.395-.646-.603-1.392-.603-2.158 0-1.726 1.547-3.195 3.844-3.195 1.745 0 3.256 1.01 3.256 2.454 0 1.444-1.511 2.565-3.627 2.565zm9.967-1.566c0 5.523-4.478 10-10 10s-10-4.477-10-10 4.478-10 10-10 10 4.477 10 10zm-10 9c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9z"></path></svg>
+    </a>
+
+    <style>
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+        }
+    </style>
+
+    <footer style="background: white; border-top: 1px solid var(--border); padding: 5rem 5% 3rem 5%; font-family: 'Outfit', sans-serif;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem;">
+            <!-- Column 1: Company Profile -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="logo" style="display: flex; align-items: center; gap: 0.75rem; margin: 0;">
+                    <img src="/images/logo.png" alt="RM Premium Tissue Industries Logo" style="height: 60px; width: auto; object-fit: contain;">
+                    <span style="font-weight: 800; font-size: 1.4rem; color: #1e3a8a;">RM Premium Tissue</span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; max-width: 320px;">
+                    India's premier manufacturer and distributor of elite, ultra-soft tissue rolls, napkins, and hygiene accessories for luxury commercial, hospitality, and custom enterprise needs.
+                </p>
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem;">
+                    <a href="https://wa.me/919822994330" target="_blank" style="background: rgba(37, 211, 102, 0.1); color: #25d366; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; transition: all 0.3s;" onmouseover="this.style.background='#25d366'; this.style.color='white'" onmouseout="this.style.background='rgba(37, 211, 102, 0.1)'; this.style.color='#25d366'">
+                        💬
+                    </a>
+                    <a href="tel:9822994330" style="background: rgba(37, 99, 235, 0.1); color: var(--primary); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='rgba(37, 99, 235, 0.1)'; this.style.color='var(--primary)'">
+                        📞
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Navigation -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <h4 style="color: #1e3a8a; font-size: 1.1rem; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 0.05em;">Quick Links</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem;">
+                    <li><a href="#about" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">About Corporate</a></li>
+                    <li><a href="#features" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Core Features</a></li>
+                    <li><a href="/catalog" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Product Catalog</a></li>
+                    <li><a href="/bulk-order" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Wholesale Booking</a></li>
+                    <li><a href="/admin-ui" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Executive Portal</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Corporate Headquarters -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <h4 style="color: #1e3a8a; font-size: 1.1rem; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 0.05em;">Contact Details</h4>
+                <div style="display: flex; flex-direction: column; gap: 1.25rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    <!-- Owner -->
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem; line-height: 1;">👑</span>
+                        <div>
+                            <strong style="color: #0f172a; display: block; font-weight: 600;">Rutik Misal</strong>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Managing Director & Founder</span>
+                        </div>
+                    </div>
+                    <!-- Contact -->
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem; line-height: 1;">📞</span>
+                        <div>
+                            <strong style="color: #0f172a; display: block; font-weight: 600;">+91 9822994330</strong>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Sales & General Inquiries</span>
+                        </div>
+                    </div>
+                    <!-- Address -->
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="font-size: 1.2rem; line-height: 1;">📍</span>
+                        <div>
+                            <strong style="color: #0f172a; display: block; font-weight: 600;">Sr. No. 637/2B/1, Omkar Nagar Lane No. 5</strong>
+                            <span style="color: var(--text-muted);">Bibwewadi, Pune, Maharashtra - 411037</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub-footer copyright -->
+        <div style="max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(226, 232, 240, 0.6); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <span style="font-size: 0.9rem; color: var(--text-muted);" id="txtFooterCopy">&copy; 2026 RM Premium Tissue Industries. All rights reserved.</span>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="/portal" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Partner Login</a>
+                <a href="/admin-ui" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Admin Console</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                navAbout: "About",
+                navFeatures: "Features",
+                navTesti: "Testimonials",
+                navCatalog: "Catalog",
+                txtPdfBtn: "PDF",
+                btnPartnerLogin: "Partner Login",
+                btnBulkOrders: "Bulk Orders",
+                
+                heroTitle: "RM Premium Tissue Industries",
+                heroSub: "Premium Soft Tissue Products",
+                heroText: "Experience the perfect balance of softness, strength, and sustainability. We are India's leading manufacturer of premium hygiene solutions for retail, commercial, and industrial needs.",
+                txtExploreCatalogBtn: "Explore Catalog",
+                txtCustPortalBtn: "Customer Portal",
+                
+                featSectionTitle: "Why Choose Us?",
+                featSectionSub: "We deliver uncompromising quality using state-of-the-art machinery and sustainably sourced materials.",
+                feat1Title: "🌿 100% Virgin Pulp",
+                feat1Text: "Our premium range is crafted from 100% pure virgin pulp, ensuring maximum softness and superior absorbency without harsh chemicals.",
+                feat2Title: "🛡️ Dermatologically Tested",
+                feat2Text: "Safe for all skin types. Our facial tissues undergo rigorous testing to ensure they are hypoallergenic and ultra-gentle.",
+                feat3Title: "⚡ Rapid Disintegration",
+                feat3Text: "Engineered for modern plumbing, our toilet rolls dissolve rapidly to prevent clogging while maintaining strength during use.",
+                
+                brandShowcaseTitle: "Our Brand Identity & Premium Presentation",
+                brandShowcaseSub: "Take a look at our premium corporate identity, official marketing poster, and state-of-the-art sustainable packaging design.",
+                showcaseLabel1: "Corporate Identity",
+                showcaseTitle1: "Official Visiting Card",
+                showcaseText1: "Our beautifully embossed corporate business card, reflecting elite corporate standards and professional executive outreach.",
+                showcaseLabel2: "Visual Branding",
+                showcaseTitle2: "Storefront Poster & Billboard",
+                showcaseText2: "Our signature retail visual banner, designed to capture customer interest with stunning presentation of premium softness.",
+                showcaseLabel3: "Product Design",
+                showcaseTitle3: "Premium Eco-Friendly Packaging",
+                showcaseText3: "Our biodegradable, elegantly crafted packaging box and wrap design that meets hygiene standards with complete eco-responsibility.",
+                
+                split1Title: "Eco-Friendly Manufacturing",
+                split1Text: "We believe in hygiene without harming the planet. Our state-of-the-art manufacturing facility operates on green principles, utilizing energy-efficient processes and zero liquid discharge systems.",
+                split1_li1: "FSC® Certified Sourcing",
+                split1_li2: "Biodegradable Packaging Options",
+                split1_li3: "40% Reduced Carbon Footprint",
+                split1_btn: "Learn More",
+                
+                split2Title: "Wholesale Supply Across India",
+                split2Text: "From 5-star hotel chains to massive corporate offices and retail networks, we have the logistical capacity to deliver high-volume orders anywhere in India with zero delays.",
+                split2_li1: "Pan-India Distribution Network",
+                split2_li2: "Real-time Order Tracking",
+                split2_li3: "Dedicated Account Managers",
+                split2_btn: "Partner With Us",
+                
+                calcTitle: "Smart Consumption Calculator",
+                calcSub: "Unsure of your bulk order size? Enter your details below to get an AI-estimated monthly tissue requirement.",
+                lblCalcEmp: "Number of Employees (Offices)",
+                lblCalcRooms: "Number of Hotel Rooms",
+                lblCalcUsage: "Daily Usage Scale",
+                optCalcLow: "Light (Low Footfall)",
+                optCalcMed: "Moderate (Standard)",
+                optCalcHigh: "Heavy (High Footfall/Premium)",
+                btnCalculate: "Calculate Requirement",
+                calcResultTitle: "Estimated Monthly Requirement",
+                calcResultSub1: "Based on these estimates, we recommend placing a wholesale order. ",
+                calcResultSub2: "Go to Bulk Orders →",
+                
+                testiTitle: "Trusted by the Best",
+                testiSub: "See what our commercial partners and institutions have to say about our products.",
+                testi1Stars: "★★★★★",
+                testi1Text: '"We shifted our entire hotel chain\'s hygiene supply to RM Premium Tissue Industries. The luxury toilet rolls and facial tissues match our 5-star standards perfectly."',
+                testi1Author: "Taj Grand Hotels",
+                testi1Role: "Procurement Manager",
+                testi2Text: '"Their kitchen towels have incredible absorbency. Our restaurant staff prefers these over any other brand for heavy-duty kitchen cleaning."',
+                testi2Author: "Spice Route Dining",
+                testi2Role: "Restaurant Owner",
+                testi3Text: '"We supply M-Fold hand towels to over 20 corporate office floors. The cost-efficiency and quality have significantly reduced our monthly budget."',
+                testi3Author: "TechPark Corporate",
+                testi3Role: "Facility Head",
+                testi4Text: '"Hygiene is our top priority. We rely completely on their dermatologically tested virgin pulp products for our patient wards and ICUs."',
+                testi4Author: "CityCare Hospital",
+                testi4Role: "Chief Administrator",
+                
+                ctaTitle: "Ready to Upgrade Your Hygiene Supply?",
+                ctaText: "Get instant wholesale pricing and manage bulk orders digitally through our smart portal.",
+                ctaBtnBulk: "Start Bulk Order",
+                ctaBtnPortal: "Go to Portal",
+                
+                chatHeaderTitle: "🤖 AI Assistant",
+                chatWelcomeMsg: "Hello! I'm your AI Assistant. How can I help you today?",
+                chipPrice: "Price inquiry",
+                chipMOQ: "What is the MOQ?",
+                chipDelivery: "Delivery time",
+                chipProducts: "Product suggestions",
+                chatPlaceholder: "Type a message...",
+                
+                btnAdminLogin: "Admin Login",
+                txtFooterCopy: "© 2026 RM Premium Tissue Industries. All rights reserved.",
+                
+                // Chat replies
+                chatReplyPrice: "Our prices vary by product type and volume. For instance, Premium Facial Tissues start at $15/box. <br><br> <a href='/catalog' style='color:var(--primary); font-weight: 600;'>View Full Catalog</a>",
+                chatReplyMOQ: "For standard items like Kitchen Towels, the MOQ is 50 packs. Wholesale orders receive special pricing discounts!",
+                chatReplyDelivery: "We offer Pan-India shipping! 🚚 Standard bulk orders are delivered within 3-5 business days. Express shipping is also available.",
+                chatReplySuggest: "Based on popular demand, I highly recommend our <b>Premium Facial Tissue Paper</b> for corporate offices, and our <b>Ultra Absorbent Kitchen Rolls</b> for restaurants!",
+                chatReplyHi: "Hello there! How can I assist you with your tissue and hygiene supply needs today?",
+                chatReplyDefault: "I'm still learning! For detailed inquiries, please click the WhatsApp button on the bottom right to talk to our human Sales Team. 😊",
+                
+                alertCalc: "Please enter either the number of employees or hotel rooms to get an estimate.",
+                calcOutputLabel1: " Toilet Rolls",
+                calcOutputLabel2: " Facial Tissue Boxes"
+            },
+            mr: {
+                navAbout: "आमच्याबद्दल",
+                navFeatures: "वैशिष्ट्ये",
+                navTesti: "प्रमाणपत्रे",
+                navCatalog: "कॅटलॉग",
+                txtPdfBtn: "पीडीएफ",
+                btnPartnerLogin: "भागीदार लॉगिन",
+                btnBulkOrders: "थोक ऑर्डर्स",
+                
+                heroTitle: "आरएम प्रीमियम टिशू इंडस्ट्रीज",
+                heroSub: "प्रीमियम मऊ टिशू उत्पादने",
+                heroText: "मऊपणा, ताकद आणि शाश्वततेचा परिपूर्ण समतोल अनुभवा. आम्ही किरकोळ, व्यावसायिक आणि औद्योगिक गरजांसाठी प्रीमियम हायजीन सोल्यूशन्सचे भारतातील अग्रगण्य उत्पादक आहोत.",
+                txtExploreCatalogBtn: "कॅटलॉग पहा",
+                txtCustPortalBtn: "ग्राहक पोर्टल",
+                
+                featSectionTitle: "आम्हाला का निवडावे?",
+                featSectionSub: "आम्ही अत्याधुनिक मशिनरी आणि पर्यावरणपूरक कच्चा माल वापरून उत्तम दर्जाची उत्पादने देतो.",
+                feat1Title: "🌿 १००% व्हर्जिन पल्प",
+                feat1Text: "आमची प्रीमियम उत्पादने १००% शुद्ध व्हर्जिन पल्पपासून बनविली जातात, ज्यामुळे कोणतीही घातक रसायने न वापरता कमाल मऊपणा आणि उत्कृष्ट शोषण क्षमता मिळते.",
+                feat2Title: "🛡️ त्वचा-चाचणी केलेले",
+                feat2Text: "सर्व प्रकारच्या त्वचेसाठी सुरक्षित. आमचे फेशिअल टिशू ॲलर्जी-मुक्त आणि अत्यंत सौम्य असल्याची खात्री करण्यासाठी कठोर चाचण्या घेतल्या जातात.",
+                feat3Title: "⚡ जलद विघटनशील",
+                feat3Text: "आधुनिक प्लंबिंगसाठी डिझाइन केलेले, आमचे टॉयलेट रोल्स वापरताना मजबूत राहूनही पाण्यात जलद विरघळतात जेणेकरून ड्रेनेज जाम होणार नाही.",
+                
+                brandShowcaseTitle: "आमची ब्रँड ओळख आणि प्रीमियम सादरीकरण",
+                brandShowcaseSub: "आमची प्रीमियम कॉर्पोरेट ओळख, अधिकृत विपणन पोस्टर आणि अत्याधुनिक शाश्वत पॅकेजिंग डिझाइन पहा.",
+                showcaseLabel1: "कॉर्पोरेट ओळख",
+                showcaseTitle1: "अधिकृत व्हिजिटिंग कार्ड",
+                showcaseText1: "आमचे सुंदर नक्षीदार कॉर्पोरेट बिझनेस कार्ड, जे उच्च व्यावसायिक दर्जाचे आणि उत्कृष्ट सादरीकरणाचे दर्शन घडवते.",
+                showcaseLabel2: "विझ्युअल ब्रँडिंग",
+                showcaseTitle2: "रिटेल दुकान पोस्टर आणि बिलबोर्ड",
+                showcaseText2: "ग्राहकांना आकर्षित करण्यासाठी मऊपणाच्या प्रीमियम सादरीकरणासह डिझाइन केलेले आमचे स्वाक्षरी विझ्युअल बॅनर.",
+                showcaseLabel3: "उत्पादन डिझाइन",
+                showcaseTitle3: "प्रीमियम पर्यावरणपूरक पॅकेजिंग",
+                showcaseText3: "आमचे पूर्णपणे पर्यावरणपूरक, सुंदर बनवलेले पॅकेजिंग बॉक्स आणि रॅप डिझाइन जे पर्यावरणाची काळजी घेते.",
+                
+                split1Title: "पर्यावरणपूरक उत्पादन",
+                split1Text: "आम्ही पर्यावरणाला हानी न पोहोचवता स्वच्छतेवर विश्वास ठेवतो. आमचा अत्याधुनिक मॅन्युफॅक्चरिंग प्लांट हरित तत्त्वांवर चालतो, ज्यामध्ये ऊर्जा-कार्यक्षम प्रक्रिया आणि शून्य द्रव विसर्जन प्रणाली वापरली जाते.",
+                split1_li1: "FSC® प्रमाणित वनसंपत्ती",
+                split1_li2: "बायोडीग्रेडेबल पॅकेजिंग पर्याय",
+                split1_li3: "४०% कमी कार्बन उत्सर्जन",
+                split1_btn: "अधिक जाणून घ्या",
+                
+                split2Title: "संपूर्ण भारतात घाऊक पुरवठा",
+                split2Text: "५-स्टार हॉटेल साखळीपासून ते मोठ्या कॉर्पोरेट कार्यालये आणि रिटेल नेटवर्कपर्यंत, आमच्याकडे कोणत्याही विलंबाशिवाय भारतातील कोठेही मोठ्या प्रमाणात पुरवठा करण्याची क्षमता आहे.",
+                split2_li1: "अखिल भारतीय वितरण नेटवर्क",
+                split2_li2: "रिअल-टाइम ऑर्डर ट्रॅकिंग",
+                split2_li3: "समर्पित अकाऊंट मॅनेजर्स",
+                split2_btn: "आमचे भागीदार व्हा",
+                
+                calcTitle: "स्मार्ट वापर कॅल्क्युलेटर",
+                calcSub: "ऑर्डरच्या प्रमाणाबाबत संभ्रम आहे? एआय-आधारित अंदाजे मासिक टिशूची गरज मिळवण्यासाठी तुमचे तपशील भरा.",
+                lblCalcEmp: "कर्मचाऱ्यांची संख्या (कार्यालय)",
+                lblCalcRooms: "हॉटेल रूम्सची संख्या",
+                lblCalcUsage: "दैनिक वापर तीव्रता",
+                optCalcLow: "कमी वापर (कमी गर्दी)",
+                optCalcMed: "मध्यम वापर (साधारण)",
+                optCalcHigh: "जास्त वापर (अधिक गर्दी/प्रीमियम)",
+                btnCalculate: "वापराचा अंदाज घ्या",
+                calcResultTitle: "अंदाजे मासिक गरज",
+                calcResultSub1: "या अंदाजाच्या आधारे, आम्ही तुम्हाला थोक ऑर्डर देण्याची शिफारस करतो. ",
+                calcResultSub2: "थोक ऑर्डरवर जा →",
+                
+                testiTitle: "सर्वोत्कृष्ट ब्रँड्सचा विश्वास",
+                testiSub: "आमची उत्पादने वापरणाऱ्या नामांकित संस्थांचे अनुभव पहा.",
+                testi1Stars: "★★★★★",
+                testi1Text: '"आम्ही आमच्या संपूर्ण हॉटेल साखळीचा हायजीन पुरवठा आरएम प्रीमियम टिशू इंडस्ट्रीजकडे वर्ग केला आहे. त्यांचे आलिशान टॉयलेट रोल्स आणि फेशिअल टिशू आमच्या ५-स्टार मानकांशी सुसंगत आहेत."',
+                testi1Author: "ताज ग्रँड हॉटेल्स",
+                testi1Role: "खरेदी व्यवस्थापक",
+                testi2Text: '"त्यांच्या किचन टॉवेल्सची शोषण क्षमता अद्भूत आहे. आमचे किचन कर्मचारी स्वच्छतेसाठी नेहमी या ब्रँडला प्राधान्य देतात."',
+                testi2Author: "स्पाइस रूट डायनिंग",
+                testi2Role: "हॉटेल मालक",
+                testi3Text: '"आम्ही २० पेक्षा जास्त कॉर्पोरेट मजल्यांवर एम-फोल्ड हँड टॉवेल्स पुरवतो. यामुळे दर्जा सुधारला असून आमचा मासिक खर्च लक्षणीयरीत्या कमी झाला आहे."',
+                testi3Author: "टेकपार्क कॉर्पोरेट",
+                testi3Role: "सुविधा प्रमुख",
+                testi4Text: '"स्वच्छता ही आमची सर्वोच्च प्राथमिकता आहे. आम्ही आमच्या वॉर्ड आणि आयसीयूमध्ये त्यांच्या त्वचा-चाचणी केलेल्या उत्पादनांवर पूर्ण विश्वास ठेवतो."',
+                testi4Author: "सिटीकेअर हॉस्पिटल",
+                testi4Role: "मुख्य प्रशासक",
+                
+                ctaTitle: "तुमचा हायजीन पुरवठा अपग्रेड करण्यास तयार आहात?",
+                ctaText: "त्वरित घाऊक दर मिळवा आणि आमच्या स्मार्ट पोर्टलद्वारे डिजिटल स्वरूपात थोक ऑर्डर्स व्यवस्थापित करा.",
+                ctaBtnBulk: "थोक ऑर्डर सुरू करा",
+                ctaBtnPortal: "पोर्टलवर जा",
+                
+                chatHeaderTitle: "🤖 एआय सहाय्यक",
+                chatWelcomeMsg: "नमस्कार! मी आपला एआय सहाय्यक आहे. मी आज आपल्याला कशी मदत करू शकतो?",
+                chipPrice: "किंमतीची चौकशी",
+                chipMOQ: "किमान ऑर्डर (MOQ)?",
+                chipDelivery: "डिलिव्हरी वेळ",
+                chipProducts: "उत्पादन शिफारसी",
+                chatPlaceholder: "संदेश टाईप करा...",
+                
+                btnAdminLogin: "ॲडमिन लॉगिन",
+                txtFooterCopy: "© 2026 आरएम प्रीमियम टिशू इंडस्ट्रीज. सर्व हक्क सुरक्षित.",
+                
+                // Chat replies
+                chatReplyPrice: "आमच्या किंमती उत्पादनाच्या प्रकारावर आणि प्रमाणावर अवलंबून असतात. उदाहरणार्थ, प्रीमियम फेशिअल टिशूची सुरुवात $१५/बॉक्सपासून होते. <br><br> <a href='/catalog' style='color:var(--primary); font-weight: 600;'>पूर्ण कॅटलॉग पहा</a>",
+                chatReplyMOQ: "किचन टॉवेल्ससारख्या मानक उत्पादनांसाठी किमान ऑर्डर ५० पॅक्स आहे. मोठ्या ऑर्डर्ससाठी विशेष सवलत मिळते!",
+                chatReplyDelivery: "आम्ही संपूर्ण भारतात डिलिव्हरी देतो! 🚚 सामान्यतः थोक ऑर्डर्स ३-५ कार्यालयीन दिवसांत पोहोचवल्या जातात. एक्सप्रेस डिलिव्हरी देखील उपलब्ध आहे.",
+                chatReplySuggest: "ग्राहकांच्या मागणीनुसार, मी कॉर्पोरेटसाठी आमचा <b>प्रीमियम फेशिअल टिशू पेपर</b> आणि हॉटेल्स/रेस्टॉरंटसाठी <b>अल्ट्रा ॲबसॉर्बेंट किचन रोल्स</b> वापरण्याची शिफारस करतो!",
+                chatReplyHi: "नमस्कार! आज मी आपल्याला टिशू आणि हायजीन उत्पादनांच्या खरेदीत कशी मदत करू शकतो?",
+                chatReplyDefault: "मी अजून शिकत आहे! सविस्तर माहितीसाठी, खालील WhatsApp बटणावर क्लिक करून आमच्या विक्री प्रतिनिधींशी संपर्क साधा. 😊",
+                
+                alertCalc: "कृपया अंदाज मिळवण्यासाठी कर्मचारी किंवा हॉटेल रूम्सची संख्या प्रविष्ट करा.",
+                calcOutputLabel1: " टॉयलेट रोल्स",
+                calcOutputLabel2: " फेशिअल टिशू बॉक्स"
+            },
+            hi: {
+                navAbout: "हमारे बारे में",
+                navFeatures: "विशेषताएं",
+                navTesti: "प्रशंसापत्र",
+                navCatalog: "कैटलॉग",
+                txtPdfBtn: "पीडीएफ",
+                btnPartnerLogin: "भागीदार लॉगिन",
+                btnBulkOrders: "थोक ऑर्डर",
+                
+                heroTitle: "आरएम प्रीमियम टिशू इंडस्ट्रीज",
+                heroSub: "प्रीमियम सॉफ्ट टिशू उत्पाद",
+                heroText: "कोमलता, मजबूती और पर्यावरण अनुकूलता का सही संतुलन महसूस करें। हम खुदरा, वाणिज्यिक और औद्योगिक जरूरतों के लिए प्रीमियम स्वच्छता समाधानों के भारत के अग्रणी निर्माता हैं।",
+                txtExploreCatalogBtn: "कैटलॉग देखें",
+                txtCustPortalBtn: "ग्राहक पोर्टल",
+                
+                featSectionTitle: "हमें क्यों चुनें?",
+                featSectionSub: "हम अत्याधुनिक मशीनरी और पर्यावरण अनुकूल कच्चे माल का उपयोग करके सर्वोत्तम गुणवत्ता वाले उत्पाद प्रदान करते हैं।",
+                feat1Title: "🌿 100% वर्जित पल्प",
+                feat1Text: "हमारी प्रीमियम श्रृंखला 100% शुद्ध वर्जित पल्प से बनी है, जो बिना किसी हानिकारक रसायनों के अधिकतम कोमलता और उत्कृष्ट अवशोषण क्षमता सुनिश्चित करती है।",
+                feat2Title: "🛡️ त्वचा-परीक्षित",
+                feat2Text: "सभी प्रकार की त्वचा के लिए सुरक्षित। हमारे फेशियल टिश्यू यह सुनिश्चित करने के लिए कठोर परीक्षण से गुजरते हैं कि वे त्वचा के अनुकूल और कोमल हों।",
+                feat3Title: "⚡ तेजी से घुलने वाला",
+                feat3Text: "आधुनिक प्लंबिंग के लिए निर्मित, हमारे टॉयलेट रोल्स उपयोग के दौरान मजबूत रहते हैं लेकिन पानी में तेजी से घुलते हैं ताकि नाली अवरुद्ध न हो।",
+                
+                brandShowcaseTitle: "हमारी ब्रांड पहचान और प्रीमियम प्रस्तुति",
+                brandShowcaseSub: "हमारी प्रीमियम कॉर्पोरेट पहचान, आधिकारिक विपणन पोस्टर और अत्याधुनिक पर्यावरण अनुकूल पैकेजिंग डिज़ाइन देखें।",
+                showcaseLabel1: "कॉर्पोरेट पहचान",
+                showcaseTitle1: "आधिकारिक विजिटिंग कार्ड",
+                showcaseText1: "हमारा खूबसूरती से उभरा हुआ कॉर्पोरेट बिजनेस विजिटिंग कार्ड, जो उत्कृष्ट कॉर्पोरेट मानकों और व्यावसायिकता को प्रदर्शित करता है।",
+                showcaseLabel2: "विजुअल ब्रांडिंग",
+                showcaseTitle2: "स्टोरफ्रंट पोस्टर और बिलबोर्ड",
+                showcaseText2: "ग्राहकों को आकर्षित करने के लिए कोमलता के प्रीमियम प्रस्तुतीकरण के साथ डिज़ाइन किया गया हमारा विशिष्ट विजुअल बैनर।",
+                showcaseLabel3: "उत्पाद डिज़ाइन",
+                showcaseTitle3: "प्रीमियम पर्यावरण अनुकूल पैकेजिंग",
+                showcaseText3: "हमारा पूरी तरह से पर्यावरण अनुकूल, खूबसूरती से तैयार किया गया पैकेजिंग बॉक्स और रैप डिज़ाइन जो पर्यावरण का ख्याल रखता है।",
+                
+                split1Title: "पर्यावरण अनुकूल विनिर्माण",
+                split1Text: "हम पर्यावरण को नुकसान पहुंचाए बिना स्वच्छता में विश्वास रखते हैं। हमारा अत्याधुनिक विनिर्माण संयंत्र हरित सिद्धांतों पर काम करता है, जिसमें ऊर्जा-कुशल तकनीकों का उपयोग किया जाता है।",
+                split1_li1: "FSC® प्रमाणित स्रोत",
+                split1_li2: "बायोडीग्रेडेबल पैकेजिंग विकल्प",
+                split1_li3: "40% कार्बन उत्सर्जन में कमी",
+                split1_btn: "अधिक जानें",
+                
+                split2Title: "अखिल भारतीय थोक आपूर्ति",
+                split2Text: "5-सितारा होटल श्रृंखलाओं से लेकर बड़े कॉर्पोरेट कार्यालयों और खुदरा नेटवर्क तक, हमारे पास बिना किसी देरी के पूरे भारत में थोक आपूर्ति करने की पूरी क्षमता है।",
+                split2_li1: "अखिल भारतीय वितरण नेटवर्क",
+                split2_li2: "रीयल-टाइम ऑर्डर ट्रैकिंग",
+                split2_li3: "समर्पित खाता प्रबंधक",
+                split2_btn: "हमारे भागीदार बनें",
+                
+                calcTitle: "स्मार्ट खपत कैलकुलेटर",
+                calcSub: "ऑर्डर के आकार को लेकर असमंजस में हैं? एआई-आधारित अनुमानित मासिक आवश्यकता प्राप्त करने के लिए अपना विवरण दर्ज करें।",
+                lblCalcEmp: "कर्मचारियों की संख्या (कार्यालय)",
+                lblCalcRooms: "होटल कमरों की संख्या",
+                lblCalcUsage: "दैनिक उपयोग स्केल",
+                optCalcLow: "हल्का (कम भीड़)",
+                optCalcMed: "मध्यम (साधारण)",
+                optCalcHigh: "भारी (अधिक भीड़/प्रीमियम)",
+                btnCalculate: "आवश्यकता की गणना करें",
+                calcResultTitle: "अनुमानित मासिक आवश्यकता",
+                calcResultSub1: "इन अनुमानों के आधार पर, हम थोक ऑर्डर देने की सलाह देते हैं। ",
+                calcResultSub2: "थोक ऑर्डर पर जाएं →",
+                
+                testiTitle: "सर्वश्रेष्ठ ब्रांड्स का भरोसा",
+                testiSub: "देखें कि हमारे व्यावसायिक भागीदार और संस्थान हमारे उत्पादों के बारे में क्या कहते हैं।",
+                testi1Stars: "★★★★★",
+                testi1Text: '"हमने अपने पूरे होटल श्रृंखला की स्वच्छता आपूर्ति को आरएम प्रीमियम टिशू इंडस्ट्रीज में स्थानांतरित कर दिया है। इनके लक्जरी टॉयलेट रोल्स और फेशियल टिश्यू हमारे 5-स्टार मानकों के बिल्कुल अनुरूप हैं।"',
+                testi1Author: "Taj Grand Hotels",
+                testi1Role: "क्रय प्रबंधक",
+                testi2Text: '"उनके किचन टॉवल में कमाल की अवशोषण क्षमता है। हमारा स्टाफ सफाई के लिए हमेशा इसी ब्रांड को पसंद करता है।"',
+                testi2Author: "Spice Route Dining",
+                testi2Role: "रेस्टोरेंट मालिक",
+                testi3Text: '"हम 20 से अधिक कॉर्पोरेट मंजिलों पर एम-फ़ोल्ड हैंड टॉवल की आपूर्ति करते हैं। इससे गुणवत्ता में सुधार हुआ है और हमारा खर्च भी काफी कम हो गया है।"',
+                testi3Author: "TechPark Corporate",
+                testi3Role: "सुविधा प्रमुख",
+                testi4Text: '"स्वच्छता हमारी सर्वोच्च प्राथमिकता है। हम अपने वार्डों और आईसीयू में उनके त्वचा-परीक्षित उत्पादों पर पूरा भरोसा करते हैं।"',
+                testi4Author: "CityCare Hospital",
+                testi4Role: "मुख्य प्रशासक",
+                
+                ctaTitle: "क्या आप अपनी स्वच्छता आपूर्ति को अपग्रेड करने के लिए तैयार हैं?",
+                ctaText: "तुरंत थोक मूल्य निर्धारण प्राप्त करें और हमारे स्मार्ट पोर्टल के माध्यम से थोक ऑर्डर ऑनलाइन प्रबंधित करें।",
+                ctaBtnBulk: "थोक ऑर्डर शुरू करें",
+                ctaBtnPortal: "पोर्टल पर जाएं",
+                
+                chatHeaderTitle: "🤖 एआई सहायक",
+                chatWelcomeMsg: "नमस्कार! मैं आपका एआई सहायक हूं। आज मैं आपकी क्या सहायता कर सकता हूं?",
+                chipPrice: "मूल्य पूछताछ",
+                chipMOQ: "न्यूनतम ऑर्डर (MOQ)?",
+                chipDelivery: "डिलिवरी का समय",
+                chipProducts: "उत्पाद सुझाव",
+                chatPlaceholder: "संदेश टाइप करें...",
+                
+                btnAdminLogin: "एडमिन लॉगिन",
+                txtFooterCopy: "© 2026 आरएम प्रीमियम टिशू इंडस्ट्रीज। सर्वाधिकार सुरक्षित।",
+                
+                // Chat replies
+                chatReplyPrice: "हमारी कीमतें उत्पाद के प्रकार और मात्रा पर निर्भर करती हैं। उदाहरण के लिए, प्रीमियम फेशियल टिश्यू की शुरुआत $15/बॉक्स से होती है। <br><br> <a href='/catalog' style='color:var(--primary); font-weight: 600;'>पूरा कैटलॉग देखें</a>",
+                chatReplyMOQ: "किचन टॉवल जैसे मानक उत्पादों के लिए न्यूनतम ऑर्डर 50 पैक है। थोक ऑर्डर के लिए विशेष छूट दी जाती है!",
+                chatReplyDelivery: "हम पूरे भारत में डिलीवरी देते हैं! 🚚 थोक ऑर्डर सामान्यतः 3-5 कार्य दिवसों में वितरित किए जाते हैं। एक्सप्रेस डिलीवरी भी उपलब्ध है.",
+                chatReplySuggest: "ग्राहकों की मांग के आधार पर, मैं कॉर्पोरेट के लिए हमारे <b>प्रीमियम फेशियल टिश्यू पेपर</b> और रेस्तरां के लिए <b>अल्ट्रा एब्जॉर्बेंट किचन रोल्स</b> की सलाह देता हूं!",
+                chatReplyHi: "नमस्कार! आज मैं स्वच्छता उत्पादों की खरीद में आपकी किस प्रकार सहायता कर सकता हूँ?",
+                chatReplyDefault: "मैं अभी सीख रहा हूँ! विस्तृत जानकारी के लिए, नीचे दिए गए WhatsApp बटन पर क्लिक करके हमारे प्रतिनिधि से संपर्क करें। 😊",
+                
+                alertCalc: "कृपया अनुमान प्राप्त करने के लिए कर्मचारियों या होटल कमरों की संख्या दर्ज करें।",
+                calcOutputLabel1: " टॉयलेट रोल्स",
+                calcOutputLabel2: " फेशियल टिश्यू बॉक्स"
+            }
+        };
+
+        window.currentLang = 'en';
+
+        function changeLanguage(lang) {
+            window.currentLang = lang;
+            localStorage.setItem('portal_lang', lang);
+            document.getElementById('langSelect').value = lang;
+            const t = translations[lang];
+
+            // Translate static text elements
+            for (const [id, value] of Object.entries(t)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === 'chatInput') {
+                        el.placeholder = value;
+                    } else if (id === 'calcResultSub2') {
+                        el.innerHTML = value;
+                    } else {
+                        el.innerText = value;
+                    }
+                }
+            }
+        }
+
+        // AI Chatbot Logic
+        const chatWindow = document.getElementById('chatWindow');
+        const chatBody = document.getElementById('chatBody');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const chatInput = document.getElementById('chatInput');
+
+        document.getElementById('chatOpenBtn').addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        document.getElementById('chatCloseBtn').addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') sendChatMsg();
+        }
+
+        function sendPredefined(msg) {
+            appendUserMsg(msg);
+            processBotReply(msg);
+        }
+
+        function sendChatMsg() {
+            const val = chatInput.value.trim();
+            if(!val) return;
+            appendUserMsg(val);
+            chatInput.value = '';
+            processBotReply(val);
+        }
+
+        function appendUserMsg(msg) {
+            const div = document.createElement('div');
+            div.className = 'msg msg-user';
+            div.innerText = msg;
+            chatBody.insertBefore(div, typingIndicator);
+            scrollToBottom();
+        }
+
+        function processBotReply(userMsg) {
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                let reply = getBotReply(userMsg.toLowerCase());
+                
+                const div = document.createElement('div');
+                div.className = 'msg msg-bot';
+                div.innerHTML = reply;
+                chatBody.insertBefore(div, typingIndicator);
+                scrollToBottom();
+            }, 1200); // Simulate network delay
+        }
+
+        function getBotReply(msg) {
+            const t = translations[window.currentLang];
+            if (msg.includes('price') || msg.includes('cost')) {
+                return t.chatReplyPrice;
+            }
+            if (msg.includes('moq') || msg.includes('minimum')) {
+                return t.chatReplyMOQ;
+            }
+            if (msg.includes('delivery') || msg.includes('time') || msg.includes('shipping')) {
+                return t.chatReplyDelivery;
+            }
+            if (msg.includes('suggest') || msg.includes('recommend') || msg.includes('product')) {
+                return t.chatReplySuggest;
+            }
+            if (msg.includes('hello') || msg.includes('hi')) {
+                return t.chatReplyHi;
+            }
+            
+            return t.chatReplyDefault;
+        }
+
+        function scrollToBottom() {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Tissue Calculator Logic
+        function calculateTissue() {
+            const t = translations[window.currentLang];
+            const emps = parseInt(document.getElementById('calcEmp').value) || 0;
+            const rooms = parseInt(document.getElementById('calcRooms').value) || 0;
+            const usage = parseFloat(document.getElementById('calcUsage').value);
+
+            if (emps === 0 && rooms === 0) {
+                alert(t.alertCalc);
+                return;
+            }
+
+            // Employees: ~2 toilet rolls, ~1 facial tissue box per month
+            // Rooms: ~4 toilet rolls, ~3 facial tissue boxes per month
+            let toiletRolls = (emps * 2) + (rooms * 4);
+            let facialBoxes = (emps * 1) + (rooms * 3);
+
+            toiletRolls = Math.ceil(toiletRolls * usage);
+            facialBoxes = Math.ceil(facialBoxes * usage);
+
+            document.getElementById('calcOutput').innerHTML = `🧻 ${toiletRolls}${t.calcOutputLabel1} &nbsp;&nbsp;&bull;&nbsp;&nbsp; 🤧 ${facialBoxes}${t.calcOutputLabel2}`;
+            document.getElementById('calcResult').style.display = 'block';
+            document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Dynamic Taglines Logic
+        const taglinesList = {
+            en: [
+                "Softness You Can Trust",
+                "Premium Quality Everyday",
+                "Clean Touch, Better Care",
+                "Excellence in Every Sheet",
+                "Trusted Hygiene Solutions",
+                "Where Softness Meets Quality",
+                "Pure Comfort, Premium Care",
+                "Luxury in Every Tissue"
+            ],
+            mr: [
+                "विश्वासार्ह मऊपणा",
+                "दररोज प्रीमियम गुणवत्ता",
+                "स्वच्छ स्पर्श, अधिक काळजी",
+                "प्रत्येक शीटमध्ये उत्कृष्टता",
+                "विश्वासार्ह स्वच्छता उपाय",
+                "जिथे मऊपणा आणि गुणवत्ता एकत्र येतात",
+                "शुद्ध आराम, प्रीमियम काळजी",
+                "प्रत्येक टिशूमध्ये लक्झरी"
+            ],
+            hi: [
+                "कोमलता जिस पर आप भरोसा कर सकें",
+                "हर दिन प्रीमियम गुणवत्ता",
+                "स्वच्छ स्पर्श, बेहतर देखभाल",
+                "हर शीट में उत्कृष्टता",
+                "विश्वसनीय स्वच्छता समाधान",
+                "जहाँ कोमलता और गुणवत्ता का मिलन हो",
+                "शुद्ध आराम, प्रीमियम देखभाल",
+                "हर टिश्यू में विलासिता"
+            ]
+        };
+
+        let currentTaglineIndex = 0;
+        let taglineInterval = null;
+
+        function updateTaglineDisplay() {
+            const el = document.getElementById('activeTagline');
+            if (el) {
+                const list = taglinesList[window.currentLang] || taglinesList.en;
+                el.innerText = list[currentTaglineIndex];
+            }
+        }
+
+        function startTaglineCycling() {
+            if (taglineInterval) clearInterval(taglineInterval);
+            taglineInterval = setInterval(() => {
+                const el = document.getElementById('activeTagline');
+                if (!el) return;
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    const list = taglinesList[window.currentLang] || taglinesList.en;
+                    currentTaglineIndex = (currentTaglineIndex + 1) % list.length;
+                    el.innerText = list[currentTaglineIndex];
+                    el.style.opacity = 1;
+                }, 400);
+            }, 3500);
+        }
+
+        // Live Real-Time Date & Time Clock Logic
+        function updateLiveDateTime() {
+            const el = document.getElementById('liveDateTimeDisplay');
+            if (!el) return;
+            const now = new Date();
+            
+            const localeMapping = {
+                en: 'en-US',
+                mr: 'mr-IN',
+                hi: 'hi-IN'
+            };
+            const currentLocale = localeMapping[window.currentLang] || 'en-US';
+            
+            const dateStr = now.toLocaleDateString(currentLocale, {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const timeStr = now.toLocaleTimeString(currentLocale, {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            
+            const separator = (currentLocale === 'en-US') ? ' | ' : ' । ';
+            el.innerText = `${dateStr}${separator}${timeStr}`;
+        }
+        
+        setInterval(updateLiveDateTime, 1000);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('portal_lang') || 'en';
+            changeLanguage(savedLang);
+            updateTaglineDisplay();
+            startTaglineCycling();
+            updateLiveDateTime();
+        });
+
+        // Hook tagline and clock translation into changeLanguage
+        const originalChangeLanguage = changeLanguage;
+        changeLanguage = function(lang) {
+            originalChangeLanguage(lang);
+            updateTaglineDisplay();
+            updateLiveDateTime();
+        };
+    </script>
+
+    <!-- Real-Time Date & Time Clock Widget -->
+    <style>
+        #cornerClockWidget:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15) !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-color: rgba(37, 99, 235, 0.4) !important;
+        }
+        @keyframes clockPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 8px rgba(37, 99, 235, 0.4); }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+        .clock-pulse-icon {
+            display: inline-block;
+            animation: clockPulse 2s infinite ease-in-out;
+        }
+    </style>
+    <div id="cornerClockWidget" style="position: fixed; top: 6.5rem; right: 2rem; background: rgba(255, 255, 255, 0.7); border: 1.5px solid rgba(37, 99, 235, 0.2); padding: 0.75rem 1.25rem; border-radius: 3rem; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #1e3a8a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span class="clock-pulse-icon" style="font-size: 1.1rem;">🕒</span>
+        <span id="liveDateTimeDisplay"></span>
+    </div>
+</body>
+</html>

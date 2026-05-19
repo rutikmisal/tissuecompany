@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Premium Tissue Industries - Customer Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #10b981;
+            --bg-color: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .portal-card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .hidden { display: none !important; }
+
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #1e3a8a; text-align: center;}
+        p.subtitle { color: var(--text-muted); text-align: center; margin-bottom: 2rem; }
+
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text-main); }
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        input:focus, select:focus { border-color: var(--primary); }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-bottom: 1rem;
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+        .link-text {
+            display: block;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .link-text:hover { text-decoration: underline; }
+
+        /* Dashboard Styles */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .user-info h2 { margin: 0; font-size: 1.25rem; }
+        .user-info p { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+
+        .token-entry {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid #dbeafe;
+        }
+        .token-entry h3 { margin: 0 0 1rem 0; font-size: 1rem; color: #1e40af; }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .history-table th, .history-table td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .history-table th { color: var(--text-muted); font-weight: 500; }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-delivered { background: #d1fae5; color: #065f46; }
+
+        .download-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .download-btn:hover { text-decoration: underline; }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-msg {
+            color: #10b981;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .portal-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-buttons">
+        <a href="/" class="back-link" id="backToPortalBtn">&larr; Back to Portal</a>
+    </div>
+
+    <div class="lang-selector" style="position: fixed; top: 2rem; right: 2rem; z-index: 1000;">
+        <select id="langSelect" onchange="changeLanguage(this.value)" style="padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid var(--border); background: white; font-family: inherit; font-size: 0.9rem; cursor: pointer; outline: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div class="portal-card" id="loginView">
+        <h1 id="loginTitle">Welcome Back</h1>
+        <p class="subtitle" id="loginSub">Log in with your Token Number</p>
+        <div class="form-group">
+            <label id="lblToken">Token Number</label>
+            <input type="text" id="loginToken" placeholder="e.g. RM1">
+        </div>
+        <button class="btn-primary" onclick="handleLogin()" id="btnLogin">Log In</button>
+        <p class="error-msg" id="loginError">Invalid Token Number. Please try again.</p>
+        <a class="link-text" onclick="showView('registerView')" id="linkSignup">New Customer? Sign Up Here</a>
+        <a class="link-text" onclick="showView('forgotView')" id="linkForgot">Forgot your Token?</a>
+    </div>
+
+    <!-- REGISTER VIEW (SIGN UP) -->
+    <div class="portal-card hidden" id="registerView">
+        <h1 id="regTitle">Create Account</h1>
+        <p class="subtitle" id="regSub">Join the RM Premium Tissue Industries portal</p>
+        <form id="registerForm">
+            <div class="form-group">
+                <label id="lblRegName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label id="lblRegEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="name@company.com" required>
+            </div>
+            <div class="form-group">
+                <label id="lblRegMobile">Mobile Number</label>
+                <input type="text" id="regMobile" placeholder="+91 XXXXXXXXXX" required>
+            </div>
+            <button type="submit" class="btn-primary" id="btnRegister">Register & Continue</button>
+        </form>
+        <a class="link-text" onclick="showView('loginView')" id="linkLogin">Already have a Token? Log In</a>
+    </div>
+
+    <!-- FORGOT TOKEN VIEW -->
+    <div class="portal-card hidden" id="forgotView">
+        <h1 id="forgotTitle">Find My Token</h1>
+        <p class="subtitle" id="forgotSub">Enter your mobile number to retrieve your token</p>
+        <div class="form-group">
+            <label id="lblForgotMobile">Mobile Number</label>
+            <input type="text" id="forgotMobile" placeholder="e.g. +91 9876543210">
+        </div>
+        <button class="btn-primary" onclick="handleForgotToken()" id="btnFindToken">Find Token</button>
+        <p class="error-msg" id="forgotError">No customer found with this mobile number.</p>
+        <p class="success-msg" id="forgotSuccess"><span id="txtTokenIs">Your token is: </span><b id="retrievedToken"></b></p>
+        <a class="link-text" onclick="showView('loginView')" id="linkForgotBack">Back to Login</a>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="portal-card hidden" id="dashboardView" style="max-width: 800px;">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <h2 id="userName">John Doe</h2>
+                <p id="userToken">Token: TKN-12345</p>
+                <a id="whatsappShare" href="#" target="_blank" style="font-size: 0.8rem; color: #25d366; text-decoration: none; display: flex; align-items: center; gap: 0.3rem; margin-top: 0.25rem;">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.591 1.399-4.591 4.01 0 1.076.354 2.123.997 2.957l-.647 2.138 2.246-.626c.712.409 1.488.621 2.269.621 2.32 0 4.587-1.401 4.587-4.01 0-2.613-2.267-4.09-4.861-4.09zm.003 7.394c-.622 0-1.221-.192-1.733-.554l-.123-.086-1.284.358.37-1.22-.1-.164c-.395-.646-.603-1.392-.603-2.158 0-1.726 1.547-3.195 3.844-3.195 1.745 0 3.256 1.01 3.256 2.454 0 1.444-1.511 2.565-3.627 2.565zm9.967-1.566c0 5.523-4.478 10-10 10s-10-4.477-10-10 4.478-10 10-10 10 4.477 10 10zm-10 9c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9z"></path></svg>
+                    <span id="txtShareWA">Share Token on WhatsApp</span>
+                </a>
+            </div>
+            <button class="btn-primary" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="logout()" id="btnLogout">Logout</button>
+        </div>
+
+        <div class="token-entry">
+            <h3 id="txtQuickOrder">Place Quick Order</h3>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                <select id="productSelect" style="flex: 2; min-width: 180px;">
+                    <option value="" disabled selected id="optSelectProduct">Select Product</option>
+                </select>
+                <input type="number" id="qtyInput" placeholder="Qty" value="1" min="1" style="flex: 0.5; min-width: 60px;">
+            </div>
+            <button class="btn-primary" onclick="placeOrder()" id="btnSubmitOrder">Submit Order</button>
+        </div>
+
+        <h3 id="txtOrderHistory">Order History</h3>
+        <div style="overflow-x: auto;">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th id="thOrderId">Order ID</th>
+                        <th id="thProduct">Product</th>
+                        <th id="thQty">Qty</th>
+                        <th id="thOrderDate">Order Date</th>
+                        <th id="thDeliveryDate">Delivery Date</th>
+                        <th id="thStatus">Status</th>
+                        <th id="thInvoice">Invoice</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <!-- Orders injected here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let currentCustomer = null;
+
+        const translations = {
+            en: {
+                backToPortalBtn: "← Back to Portal",
+                loginTitle: "Welcome Back",
+                loginSub: "Log in with your Token Number",
+                lblToken: "Token Number",
+                btnLogin: "Log In",
+                loginError: "Invalid Token Number. Please try again.",
+                linkSignup: "New Customer? Sign Up Here",
+                linkForgot: "Forgot your Token?",
+                
+                regTitle: "Create Account",
+                regSub: "Join the RM Premium Tissue Industries portal",
+                lblRegName: "Full Name",
+                lblRegEmail: "Email Address",
+                lblRegMobile: "Mobile Number",
+                btnRegister: "Register & Continue",
+                linkLogin: "Already have a Token? Log In",
+                
+                forgotTitle: "Find My Token",
+                forgotSub: "Enter your mobile number to retrieve your token",
+                lblForgotMobile: "Mobile Number",
+                btnFindToken: "Find Token",
+                forgotError: "No customer found with this mobile number.",
+                txtTokenIs: "Your token is: ",
+                linkForgotBack: "Back to Login",
+                
+                txtShareWA: "Share Token on WhatsApp",
+                btnLogout: "Logout",
+                txtQuickOrder: "Place Quick Order",
+                optSelectProduct: "Select Product",
+                btnSubmitOrder: "Submit Order",
+                txtOrderHistory: "Order History",
+                
+                thOrderId: "Order ID",
+                thProduct: "Product",
+                thQty: "Qty",
+                thOrderDate: "Order Date",
+                thDeliveryDate: "Delivery Date",
+                thStatus: "Status",
+                thInvoice: "Invoice",
+                noOrders: "No orders yet.",
+                
+                p1_name: "Premium Facial Tissue Paper",
+                p2_name: "Ultra Absorbent Kitchen Tissue Roll",
+                p3_name: "Soft Standard Toilet Roll",
+                p4_name: "Restaurant Table Napkins",
+                p5_name: "Commercial Jumbo Roll",
+                p6_name: "Heavy Duty Industrial Wipes",
+                p7_name: "Premium Soft Napkin (24 x 24)",
+                p8_name: "Premium Soft Napkin (14 x 14)",
+                p9_name: "Premium Soft Napkin (20 x 20)",
+                p10_name: "Custom Logo Printed Napkins",
+                
+                orderSuccess: "Order placed successfully!",
+                orderFailed: "Order failed.",
+                regFailed: "Registration failed.",
+                loginFailed: "Login failed. Check connection.",
+                connError: "Connection error.",
+                searchFailed: "Search failed.",
+                selectProductAlert: "Please select a product"
+            },
+            mr: {
+                backToPortalBtn: "← पोर्टलवर परत जा",
+                loginTitle: "पुन्हा आपले स्वागत आहे",
+                loginSub: "तुमच्या टोकन क्रमांकासह लॉग इन करा",
+                lblToken: "टोकन क्रमांक",
+                btnLogin: "लॉग इन करा",
+                loginError: "अवैध टोकन क्रमांक. कृपया पुन्हा प्रयत्न करा.",
+                linkSignup: "नवीन ग्राहक? येथे नोंदणी करा",
+                linkForgot: "टोकन विसरलात?",
+                
+                regTitle: "खाते तयार करा",
+                regSub: "आरएम प्रीमियम टिशू इंडस्ट्रीज पोर्टलवर सामील व्हा",
+                lblRegName: "पूर्ण नाव",
+                lblRegEmail: "ईमेल पत्ता",
+                lblRegMobile: "मोबाईल क्रमांक",
+                btnRegister: "नोंदणी करा आणि पुढे जा",
+                linkLogin: "आधीच टोकन आहे? लॉग इन करा",
+                
+                forgotTitle: "माझा टोकन शोधा",
+                forgotSub: "तुमचा टोकन मिळवण्यासाठी तुमचा मोबाईल क्रमांक टाका",
+                lblForgotMobile: "मोबाईल क्रमांक",
+                btnFindToken: "टोकन शोधा",
+                forgotError: "या मोबाईल नंबरसह कोणताही ग्राहक आढळला नाही.",
+                txtTokenIs: "तुमचा टोकन आहे: ",
+                linkForgotBack: "लॉगिनवर परत जा",
+                
+                txtShareWA: "WhatsApp वर टोकन शेअर करा",
+                btnLogout: "लॉगआउट",
+                txtQuickOrder: "जलद ऑर्डर द्या",
+                optSelectProduct: "उत्पादन निवडा",
+                btnSubmitOrder: "ऑर्डर सबमिट करा",
+                txtOrderHistory: "ऑर्डरचा इतिहास",
+                
+                thOrderId: "ऑर्डर आयडी",
+                thProduct: "उत्पादन",
+                thQty: "प्रमाण",
+                thOrderDate: "ऑर्डर तारीख",
+                thDeliveryDate: "वितरण तारीख",
+                thStatus: "स्थिती",
+                thInvoice: "पावती",
+                noOrders: "अद्याप कोणतीही ऑर्डर नाही.",
+                
+                p1_name: "प्रीमियम फेशिअल टिशू पेपर",
+                p2_name: "अल्ट्रा ॲबसॉर्बेंट किचन टिशू रोल",
+                p3_name: "सॉफ्ट स्टँडर्ड टॉयलेट रोल",
+                p4_name: "रेस्टॉरंट टेबल नॅपकिन्स",
+                p5_name: "कमर्शियल जम्बो रोल",
+                p6_name: "हेवी ड्युटी औद्योगिक वाइप्स",
+                p7_name: "प्रीमियम सॉफ्ट नॅपकिन (२४ x २४)",
+                p8_name: "प्रीमियम सॉफ्ट नॅपकिन (१४ x १४)",
+                p9_name: "प्रीमियम सॉफ्ट नॅपकिन (२० x २०)",
+                p10_name: "कस्टम लोगो प्रिंटेड नॅपकिन्स",
+                
+                orderSuccess: "ऑर्डर यशस्वीरित्या दिली गेली!",
+                orderFailed: "ऑर्डर अयशस्वी झाली.",
+                regFailed: "नोंदणी अयशस्वी झाली.",
+                loginFailed: "लॉगिन अयशस्वी. कनेक्शन तपासा.",
+                connError: "कनेक्शन त्रुटी.",
+                searchFailed: "शोध अयशस्वी.",
+                selectProductAlert: "कृपया उत्पादन निवडा"
+            },
+            hi: {
+                backToPortalBtn: "← पोर्टल पर वापस जाएं",
+                loginTitle: "वापसी पर स्वागत है",
+                loginSub: "अपने टोकन नंबर के साथ लॉग इन करें",
+                lblToken: "टोकन नंबर",
+                btnLogin: "लॉग इन करें",
+                loginError: "अमान्य टोकन नंबर। कृपया पुनः प्रयास करें।",
+                linkSignup: "नए ग्राहक? यहाँ साइन अप करें",
+                linkForgot: "टोकन भूल गए?",
+                
+                regTitle: "खाता बनाएं",
+                regSub: "आरएम प्रीमियम टिशू इंडस्ट्रीज पोर्टल में शामिल हों",
+                lblRegName: "पूरा नाम",
+                lblRegEmail: "ईमेल पता",
+                lblRegMobile: "मोबाइल नंबर",
+                btnRegister: "पंजीकरण करें और आगे बढ़ें",
+                linkLogin: "पहले से ही एक टोकन है? लॉग इन करें",
+                
+                forgotTitle: "मेरा टोकन खोजें",
+                forgotSub: "अपना टोकन प्राप्त करने के लिए अपना मोबाइल नंबर दर्ज करें",
+                lblForgotMobile: "मोबाइल नंबर",
+                btnFindToken: "टोकन खोजें",
+                forgotError: "इस मोबाइल नंबर के साथ कोई ग्राहक नहीं मिला।",
+                txtTokenIs: "आपका टोकन है: ",
+                linkForgotBack: "लॉगिन पर वापस जाएं",
+                
+                txtShareWA: "WhatsApp पर टोकन साझा करें",
+                btnLogout: "लॉगआउट",
+                txtQuickOrder: "त्वरित ऑर्डर दें",
+                optSelectProduct: "उत्पाद चुनें",
+                btnSubmitOrder: "ऑर्डर सबमिट करें",
+                txtOrderHistory: "ऑर्डर इतिहास",
+                
+                thOrderId: "ऑर्डर आईडी",
+                thProduct: "उत्पाद",
+                thQty: "मात्रा",
+                thOrderDate: "ऑर्डर की तारीख",
+                thDeliveryDate: "वितरण की तारीख",
+                thStatus: "स्थिति",
+                thInvoice: "इनवॉइस",
+                noOrders: "अभी तक कोई ऑर्डर नहीं।",
+                
+                p1_name: "प्रीमियम फेशियल टिश्यू पेपर",
+                p2_name: "अल्ट्रा एब्जॉर्बेंट किचन टिश्यू रोल",
+                p3_name: "सॉफ्ट स्टैंडर्ड टॉयलेट रोल",
+                p4_name: "रेस्टोरेंट टेबल नैपकिन",
+                p5_name: "कमर्शियल जंबो रोल",
+                p6_name: "हेवी ड्यूटी औद्योगिक वाइप्स",
+                p7_name: "प्रीमियम सॉफ्ट नैपकिन (24 x 24)",
+                p8_name: "प्रीमियम सॉफ्ट नैपकिन (14 x 14)",
+                p9_name: "प्रीमियम सॉफ्ट नैपकिन (20 x 20)",
+                p10_name: "कस्टम लोगो प्रिंटेड नैपकिन",
+                
+                orderSuccess: "ऑर्डर सफलतापूर्वक दिया गया!",
+                orderFailed: "ऑर्डर विफल रहा।",
+                regFailed: "पंजीकरण विफल रहा।",
+                loginFailed: "लॉगिन विफल रहा। कनेक्शन जांचें।",
+                connError: "कनेक्शन त्रुटि।",
+                searchFailed: "खोज विफल रही।",
+                selectProductAlert: "कृपया उत्पाद चुनें"
+            }
+        };
+
+        window.currentLang = 'en';
+
+        function changeLanguage(lang) {
+            window.currentLang = lang;
+            localStorage.setItem('portal_lang', lang);
+            document.getElementById('langSelect').value = lang;
+            const t = translations[lang];
+            
+            // Translate all text nodes
+            for (const [id, value] of Object.entries(t)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = value;
+                    } else if (el.tagName === 'A' && id === 'backToPortalBtn') {
+                        el.innerHTML = value;
+                    } else {
+                        el.innerText = value;
+                    }
+                }
+            }
+            
+            // Re-render order history with localized empty message if empty
+            const historyBody = document.getElementById('historyBody');
+            if (historyBody && (historyBody.innerText.includes('No orders') || historyBody.innerText.includes('अद्याप') || historyBody.innerText.includes('अभी तक'))) {
+                historyBody.innerHTML = `<tr><td colspan="7" style="text-align:center">${t.noOrders}</td></tr>`;
+            }
+            populateProductDropdown();
+        }
+
+        const catalogProducts = [
+            { id: 1, name: "Premium Facial Tissue Paper" },
+            { id: 2, name: "Ultra Absorbent Kitchen Tissue Roll" },
+            { id: 3, name: "Soft Standard Toilet Roll" },
+            { id: 4, name: "Restaurant Table Napkins" },
+            { id: 5, name: "Commercial Jumbo Roll" },
+            { id: 6, name: "Heavy Duty Industrial Wipes" },
+            { id: 7, name: "Premium Soft Napkin (24 x 24)" },
+            { id: 8, name: "Premium Soft Napkin (14 x 14)" },
+            { id: 9, name: "Premium Soft Napkin (20 x 20)" },
+            { id: 10, name: "Custom Logo Printed Napkins" }
+        ];
+
+        async function populateProductDropdown() {
+            const dropdown = document.getElementById('productSelect');
+            if (!dropdown) return;
+
+            let stockStatus = {};
+            try {
+                const res = await fetch('/admin/products/status');
+                if (res.ok) {
+                    const statuses = await res.json();
+                    statuses.forEach(s => {
+                        stockStatus[s.productId] = s.outOfStock;
+                    });
+                }
+            } catch (err) {
+                console.error("Error fetching stock status", err);
+            }
+
+            const t = translations[window.currentLang];
+            const currentSelectedValue = dropdown.value;
+            
+            dropdown.innerHTML = `<option value="" disabled selected id="optSelectProduct">${t.optSelectProduct}</option>`;
+
+            catalogProducts.forEach(p => {
+                const isOutOfStock = stockStatus[p.id] || false;
+                if (!isOutOfStock) {
+                    const localizedName = t[`p${p.id}_name`] || p.name;
+                    const opt = document.createElement('option');
+                    opt.value = p.name;
+                    opt.innerText = localizedName;
+                    if (p.name === currentSelectedValue) {
+                        opt.selected = true;
+                    }
+                    dropdown.appendChild(opt);
+                }
+            });
+        }
+
+        // Session Check
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('portal_lang') || 'en';
+            changeLanguage(savedLang);
+
+            const saved = localStorage.getItem('tissue_customer');
+            if (saved) {
+                currentCustomer = JSON.parse(saved);
+                showDashboard();
+            }
+        });
+
+        function showView(viewId) {
+            document.querySelectorAll('.portal-card').forEach(c => c.classList.add('hidden'));
+            document.getElementById(viewId).classList.remove('hidden');
+            // Reset messages
+            document.querySelectorAll('.error-msg, .success-msg').forEach(m => m.style.display = 'none');
+        }
+
+        async function handleLogin() {
+            const token = document.getElementById('loginToken').value.trim();
+            if (!token) return;
+
+            try {
+                const res = await fetch(`/customer/token/${token}`);
+                if (res.ok) {
+                    currentCustomer = await res.json();
+                    localStorage.setItem('tissue_customer', JSON.stringify(currentCustomer));
+                    showDashboard();
+                } else {
+                    document.getElementById('loginError').style.display = 'block';
+                    document.getElementById('loginError').innerText = translations[window.currentLang].loginError;
+                }
+            } catch (err) {
+                alert(translations[window.currentLang].loginFailed);
+            }
+        }
+
+        async function handleForgotToken() {
+            const mobile = document.getElementById('forgotMobile').value.trim();
+            if (!mobile) return;
+
+            try {
+                const res = await fetch(`/customer/mobile/${mobile}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('retrievedToken').innerText = data.tokenNumber;
+                    document.getElementById('forgotSuccess').style.display = 'block';
+                    document.getElementById('forgotError').style.display = 'none';
+                } else {
+                    document.getElementById('forgotError').style.display = 'block';
+                    document.getElementById('forgotError').innerText = translations[window.currentLang].forgotError;
+                    document.getElementById('forgotSuccess').style.display = 'none';
+                }
+            } catch (err) {
+                alert(translations[window.currentLang].searchFailed);
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const customer = {
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                mobile: document.getElementById('regMobile').value
+            };
+
+            try {
+                const res = await fetch('/customer/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(customer)
+                });
+                if (res.ok) {
+                    currentCustomer = await res.json();
+                    localStorage.setItem('tissue_customer', JSON.stringify(currentCustomer));
+                    showDashboard();
+                } else {
+                    alert(translations[window.currentLang].regFailed);
+                }
+            } catch (err) {
+                alert(translations[window.currentLang].connError);
+            }
+        });
+
+        function showDashboard() {
+            showView('dashboardView');
+            document.getElementById('userName').innerText = currentCustomer.name;
+            document.getElementById('userToken').innerText = 'Token: ' + currentCustomer.tokenNumber;
+            
+            const waMsg = encodeURIComponent(`Hi, my RM Premium Tissue Industries Token is: ${currentCustomer.tokenNumber}. I'll use this for my future orders!`);
+            document.getElementById('whatsappShare').href = `https://wa.me/?text=${waMsg}`;
+            
+            loadHistory();
+            populateProductDropdown();
+        }
+
+        function logout() {
+            localStorage.removeItem('tissue_customer');
+            location.reload();
+        }
+
+        async function loadHistory() {
+            try {
+                const res = await fetch(`/order/customer/${currentCustomer.tokenNumber}`);
+                if (res.ok) {
+                    const orders = await res.json();
+                    const body = document.getElementById('historyBody');
+                    body.innerHTML = orders.length ? orders.map(order => {
+                        const oDate = order.orderDate ? new Date(order.orderDate).toLocaleString() : 'N/A';
+                        const dDate = order.deliveryDate ? new Date(order.deliveryDate).toLocaleString() : '-';
+                        return `
+                            <tr>
+                                <td>#${order.orderId}</td>
+                                <td>${order.productName || 'N/A'}</td>
+                                <td>${order.tissueQuantity}</td>
+                                <td>${oDate}</td>
+                                <td>${dDate}</td>
+                                <td><span class="badge badge-${order.deliveryStatus.toLowerCase()}">${order.deliveryStatus}</span></td>
+                                <td>
+                                    <a href="/order/download-invoice/${order.orderId}" class="download-btn">
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        PDF
+                                    </a>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('') : `<tr><td colspan="7" style="text-align:center">${translations[window.currentLang].noOrders}</td></tr>`;
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        async function placeOrder() {
+            const productName = document.getElementById('productSelect').value;
+            const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+            if (!productName) { alert(translations[window.currentLang].selectProductAlert); return; }
+
+            const orderRequest = {
+                tokenNumber: currentCustomer.tokenNumber,
+                productName: productName,
+                tissueQuantity: qty,
+                totalPrice: qty * 10.0 
+            };
+
+            try {
+                const res = await fetch('/order/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderRequest)
+                });
+                if (res.ok) {
+                    document.getElementById('productSelect').selectedIndex = 0;
+                    document.getElementById('qtyInput').value = '1';
+                    alert(translations[window.currentLang].orderSuccess);
+                    loadHistory();
+                } else {
+                    alert(translations[window.currentLang].orderFailed);
+                }
+            } catch (err) { alert(translations[window.currentLang].orderFailed); }
+        }
+    </script>
+</body>
+</html>

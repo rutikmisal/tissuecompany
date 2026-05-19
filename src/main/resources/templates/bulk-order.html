@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Order System - RM Premium Tissue Industries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --surface: rgba(30, 41, 59, 0.7);
+            --surface-hover: rgba(30, 41, 59, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-color: #0f172a;
+            --wa-green: #10b981;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at top left, rgba(99, 102, 241, 0.15), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.1), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #a5b4fc, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin: 0;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            color: #a5b4fc;
+            font-weight: 700;
+        }
+
+        .add-btn {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .add-btn.disabled {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid var(--border) !important;
+            color: var(--text-muted) !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+        
+        .product-card.out-of-stock {
+            opacity: 0.65;
+            position: relative;
+        }
+
+        .out-of-stock-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 5;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .cart-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-title { font-weight: 600; font-size: 0.9rem; }
+        .item-price { color: var(--text-muted); font-size: 0.8rem; }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.25rem;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: rgba(255,255,255,0.1); }
+        .qty-val { font-size: 0.9rem; font-weight: 600; min-width: 20px; text-align: center;}
+
+        .cart-summary {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .wa-checkout-btn {
+            background: linear-gradient(135deg, var(--wa-green), #059669);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            font-family: inherit;
+        }
+
+        .wa-checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+        
+        .wa-checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: auto;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-link" id="backToPortalBtn">&larr; Back to Portal</a>
+
+    <div style="position: absolute; top: 2rem; right: 2rem; display: flex; gap: 1rem; z-index: 100;">
+        <select id="langSelect" onchange="changeLanguage(this.value)" style="padding: 0.5rem 1.25rem; border-radius: 2rem; border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); color: white; font-family: inherit; font-size: 0.9rem; cursor: pointer; outline: none; backdrop-filter: blur(10px);">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </div>
+
+    <div class="header">
+        <h1 id="bulkTitle">Bulk Order System</h1>
+        <p id="bulkSubtitle">Add products to cart and checkout instantly via WhatsApp</p>
+    </div>
+
+    <div class="main-layout">
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div class="cart-section">
+            <h2 class="cart-header" id="txtYourCartHeader">
+                Your Cart
+                <span id="cartCount" style="font-size: 1rem; background: var(--primary); padding: 0.2rem 0.6rem; border-radius: 1rem;">0</span>
+            </h2>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="cartEmpty">Cart is empty</div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span id="lblSubtotal">Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span id="lblGst">GST (18%)</span>
+                    <span id="gst">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span id="lblShipping">Shipping (Free over $500)</span>
+                    <span id="shipping">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span id="lblGrandTotal">Grand Total</span>
+                    <span id="grandTotal">$0.00</span>
+                </div>
+            </div>
+
+            <button class="wa-checkout-btn" id="waBtn" disabled onclick="checkoutWA()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.096-1.332-.118-.337-.11-1.071-.347-2.123-1.401-1.053-1.054-1.294-1.785-1.404-2.122-.112-.346-.062-.68.046-.921.109-.244.33-.524.544-.739.096-.096.223-.135.347-.135s.251 0 .332.016c.097.021.229-.021.36.294.136.326.46 1.123.501 1.206.042.083.069.181.015.289-.054.108-.083.175-.164.271-.083.096-.176.213-.248.293-.078.086-.16.182-.072.333.088.151.393.649.843 1.052.581.522 1.07.683 1.22.761.15.078.238.065.326-.035.088-.1.381-.444.484-.597.103-.153.206-.128.344-.076.138.053.874.412 1.025.488.15.076.25.114.286.177.037.063.037.362-.107.767z"/>
+                </svg>
+                <span id="txtOrderBtn">Order via WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Premium Facial Tissue Paper", price: 15.00, emoji: "🤧" },
+            { id: 2, name: "Ultra Absorbent Kitchen Tissue Roll", price: 8.50, emoji: "🍳" },
+            { id: 3, name: "Soft Standard Toilet Roll", price: 12.00, emoji: "🧻" },
+            { id: 4, name: "Restaurant Table Napkins", price: 45.00, emoji: "🍽️" },
+            { id: 5, name: "Commercial Jumbo Roll", price: 25.00, emoji: "🏬" },
+            { id: 6, name: "Heavy Duty Industrial Wipes", price: 30.00, emoji: "🏭" },
+            { id: 7, name: "Premium Soft Napkin (24 x 24)", price: 2.50, emoji: "🧻" },
+            { id: 8, name: "Premium Soft Napkin (14 x 14)", price: 1.50, emoji: "🧻" },
+            { id: 9, name: "Premium Soft Napkin (20 x 20)", price: 2.00, emoji: "🧻" },
+            { id: 10, name: "Custom Logo Printed Napkins", price: 5.00, emoji: "✨" }
+        ];
+
+        const translations = {
+            en: {
+                backToPortalBtn: "← Back to Portal",
+                bulkTitle: "Bulk Order System",
+                bulkSubtitle: "Add products to cart and checkout instantly via WhatsApp",
+                txtYourCartHeader: "Your Cart",
+                cartEmpty: "Cart is empty",
+                lblSubtotal: "Subtotal",
+                lblGst: "GST (18%)",
+                lblShipping: "Shipping (Free over $500)",
+                lblGrandTotal: "Grand Total",
+                txtOrderBtn: "Order via WhatsApp",
+                btnAddToCart: "Add to Cart",
+                outOfStock: "Out of Stock",
+                
+                waNewOrder: "*NEW BULK ORDER*\n\n",
+                waItemsHeader: "*Items:*\n",
+                waBillingHeader: "\n*Billing Summary:*\n",
+                waSubtotal: "Subtotal: $",
+                waGst: "GST (18%): $",
+                waShipping: "Shipping: ",
+                waGrandTotal: "*GRAND TOTAL: $",
+                waFooter: "*\n\nPlease confirm my order and share payment details.",
+                waFree: "FREE",
+                
+                p1_name: "Premium Soft Tissues",
+                p2_name: "Standard 2-Ply Box",
+                p3_name: "Restaurant Napkins (1000pc)",
+                p4_name: "Wet Wipes (50pc)",
+                p5_name: "Hand Towels Bulk",
+                p6_name: "Pocket Tissues (10x)",
+                p7_name: "Premium Napkin 24x24",
+                p8_name: "Premium Napkin 14x14",
+                p9_name: "Premium Napkin 20x20"
+            },
+            mr: {
+                backToPortalBtn: "← पोर्टलवर परत जा",
+                bulkTitle: "थोक ऑर्डर प्रणाली",
+                bulkSubtitle: "कार्टमध्ये उत्पादने जोडा आणि WhatsApp द्वारे त्वरित ऑर्डर करा",
+                txtYourCartHeader: "तुमचे कार्ट",
+                cartEmpty: "कार्ट रिकामे आहे",
+                lblSubtotal: "एकूण रक्कम",
+                lblGst: "जीएसटी (१८%)",
+                lblShipping: "डिलिव्हरी शुल्क ($५०० वर मोफत)",
+                lblGrandTotal: "एकूण देय रक्कम",
+                txtOrderBtn: "WhatsApp द्वारे ऑर्डर करा",
+                btnAddToCart: "कार्टमध्ये जोडा",
+                outOfStock: "स्टॉक संपला",
+                
+                waNewOrder: "*नवीन थोक ऑर्डर*\n\n",
+                waItemsHeader: "*उत्पादने:*\n",
+                waBillingHeader: "\n*बिलाचा तपशील:*\n",
+                waSubtotal: "एकूण रक्कम: $",
+                waGst: "जीएसटी (१८%): $",
+                waShipping: "डिलिव्हरी शुल्क: ",
+                waGrandTotal: "*एकूण देय रक्कम: $",
+                waFooter: "*\n\nकृपया माझ्या ऑर्डरची पुष्टी करा आणि पेमेंट तपशील सामायिक करा.",
+                waFree: "मोफत",
+                
+                p1_name: "प्रीमियम सॉफ्ट टिशूज",
+                p2_name: "स्टँडर्ड २-प्लाय बॉक्स",
+                p3_name: "रेस्टॉरंट नॅपकिन्स (१००० नग)",
+                p4_name: "वेट वाइप्स (५० नग)",
+                p5_name: "हँड टॉवेल्स थोक",
+                p6_name: "पॉकेट टिशूज (१० नग)",
+                p7_name: "प्रीमियम नॅपकिन २४x२४",
+                p8_name: "प्रीमियम नॅपकिन १४x१४",
+                p9_name: "प्रीमियम नॅपकिन २०x२०"
+            },
+            hi: {
+                backToPortalBtn: "← पोर्टल पर वापस जाएं",
+                bulkTitle: "थोक ऑर्डर प्रणाली",
+                bulkSubtitle: "कार्ट में उत्पाद जोड़ें और WhatsApp के माध्यम से तुरंत ऑर्डर करें",
+                txtYourCartHeader: "आपका कार्ट",
+                cartEmpty: "कार्ट खाली है",
+                lblSubtotal: "कुल मूल्य",
+                lblGst: "जीएसटी (18%)",
+                lblShipping: "शिपिंग शुल्क ($500 से अधिक पर मुफ्त)",
+                lblGrandTotal: "कुल देय राशि",
+                txtOrderBtn: "WhatsApp द्वारा ऑर्डर करें",
+                btnAddToCart: "कार्ट में जोड़ें",
+                outOfStock: "आउट ऑफ स्टॉक",
+                
+                waNewOrder: "*नया थोक ऑर्डर*\n\n",
+                waItemsHeader: "*उत्पाद:*\n",
+                waBillingHeader: "\n*बिल का विवरण:*\n",
+                waSubtotal: "कुल मूल्य: $",
+                waGst: "जीएसटी (18%): $",
+                waShipping: "शिपिंग: ",
+                waGrandTotal: "*कुल देय राशि: $",
+                waFooter: "*\n\nकृपया मेरे ऑर्डर की पुष्टि करें और भुगतान विवरण साझा करें.",
+                waFree: "मुफ्त",
+                
+                p1_name: "प्रीमियम सॉफ्ट टिश्यू",
+                p2_name: "मानक 2-प्लाई बॉक्स",
+                p3_name: "रेस्टोरेंट नैपकिन (1000 पीस)",
+                p4_name: "गीले वाइप्स (50 पीस)",
+                p5_name: "हैंड टॉवल थोक",
+                p6_name: "पॉकेट टिश्यू (10 पीस)",
+                p7_name: "प्रीमियम नैपकिन 24x24",
+                p8_name: "प्रीमियम नैपकिन 14x14",
+                p9_name: "प्रीमियम नैपकिन 20x20"
+            }
+        };
+
+        window.currentLang = 'en';
+
+        function changeLanguage(lang) {
+            window.currentLang = lang;
+            localStorage.setItem('portal_lang', lang);
+            document.getElementById('langSelect').value = lang;
+            const t = translations[lang];
+
+            // Translate static elements
+            for (const [id, value] of Object.entries(t)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (el.tagName === 'A' && id === 'backToPortalBtn') {
+                        el.innerHTML = value;
+                    } else if (id === 'txtYourCartHeader') {
+                        // Avoid overwriting cart count badge
+                        const badgeHtml = el.querySelector('span') ? el.querySelector('span').outerHTML : '';
+                        el.innerHTML = value + ' ' + badgeHtml;
+                    } else {
+                        el.innerText = value;
+                    }
+                }
+            }
+
+            renderProducts();
+            updateCart();
+        }
+
+        let cart = JSON.parse(localStorage.getItem('tissue_cart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('tissue_cart', JSON.stringify(cart));
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const t = translations[window.currentLang];
+            grid.innerHTML = products.map(p => {
+                const isOutOfStock = window.productStockStatus && window.productStockStatus[p.id] || false;
+                const outOfStockClass = isOutOfStock ? 'out-of-stock' : '';
+                const outOfStockBadge = isOutOfStock ? `<div class="out-of-stock-label">${t.outOfStock || 'Out of Stock'}</div>` : '';
+                const localizedName = t[`p${p.id}_name`] || p.name;
+                return `
+                    <div class="product-card ${outOfStockClass}">
+                        ${outOfStockBadge}
+                        <div class="product-image">${p.emoji}</div>
+                        <h3 class="product-title">${localizedName}</h3>
+                        <div class="product-price">$${p.price.toFixed(2)}</div>
+                        <button class="add-btn ${isOutOfStock ? 'disabled' : ''}" onclick="${isOutOfStock ? '' : `addToCart(${p.id})`}" ${isOutOfStock ? 'disabled' : ''}>
+                            ${isOutOfStock ? t.outOfStock : t.btnAddToCart}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 0) + 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            saveCart();
+            updateCart();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity = (item.quantity || 0) + delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            saveCart();
+            updateCart();
+        }
+
+        function setQty(id, val) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                let parsed = parseInt(val);
+                if (isNaN(parsed) || parsed <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                } else {
+                    item.quantity = parsed;
+                }
+            }
+            saveCart();
+            updateCart();
+        }
+
+        function updateCart() {
+            const itemsContainer = document.getElementById('cartItems');
+            const t = translations[window.currentLang];
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<div class="empty-cart" id="cartEmpty">${t.cartEmpty}</div>`;
+                document.getElementById('cartCount').innerText = '0';
+                document.getElementById('subtotal').innerText = '$0.00';
+                document.getElementById('gst').innerText = '$0.00';
+                document.getElementById('shipping').innerText = '$0.00';
+                document.getElementById('grandTotal').innerText = '$0.00';
+                document.getElementById('waBtn').disabled = true;
+                return;
+            }
+
+            let subtotal = 0;
+            let totalItems = 0;
+
+            itemsContainer.innerHTML = cart.map(item => {
+                const catalogRef = products.find(p => p.id === item.id);
+                const price = catalogRef ? catalogRef.price : 0;
+                const qty = item.quantity || 0;
+                subtotal += (price * qty);
+                totalItems += qty;
+                const localizedName = t[`p${item.id}_name`] || item.name;
+                return `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <span class="item-title">${localizedName}</span>
+                            <span class="item-price">$${price.toFixed(2)} x ${qty}</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <input type="number" class="qty-val" value="${qty}" min="1" onchange="setQty(${item.id}, this.value)" style="width: 50px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; text-align: center; font-size: 0.9rem; font-weight: 600; border-radius: 4px; padding: 2px;">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartCount').innerText = totalItems;
+            
+            const gst = subtotal * 0.18;
+            const shipping = subtotal > 500 ? 0 : 50;
+            const grandTotal = subtotal + gst + shipping;
+
+            document.getElementById('subtotal').innerText = '$' + subtotal.toFixed(2);
+            document.getElementById('gst').innerText = '$' + gst.toFixed(2);
+            document.getElementById('shipping').innerText = shipping === 0 ? t.waFree : '$' + shipping.toFixed(2);
+            document.getElementById('grandTotal').innerText = '$' + grandTotal.toFixed(2);
+            
+            document.getElementById('waBtn').disabled = false;
+        }
+
+        function checkoutWA() {
+            if (cart.length === 0) return;
+            const t = translations[window.currentLang];
+
+            let message = t.waNewOrder;
+            message += t.waItemsHeader;
+            
+            let subtotal = 0;
+            cart.forEach(item => {
+                const catalogRef = products.find(p => p.id === item.id);
+                const price = catalogRef ? catalogRef.price : 0;
+                const qty = item.quantity || 0;
+                const localizedName = t[`p${item.id}_name`] || item.name;
+                message += `- ${localizedName} x ${qty} ($ ${(price * qty).toFixed(2)})\n`;
+                subtotal += (price * qty);
+            });
+
+            const gst = subtotal * 0.18;
+            const shipping = subtotal > 500 ? 0 : 50;
+            const grandTotal = subtotal + gst + shipping;
+
+            message += t.waBillingHeader;
+            message += `${t.waSubtotal}${subtotal.toFixed(2)}\n`;
+            message += `${t.waGst}${gst.toFixed(2)}\n`;
+            message += `${t.waShipping}${shipping === 0 ? t.waFree : '$' + shipping.toFixed(2)}\n`;
+            message += `${t.waGrandTotal}${grandTotal.toFixed(2)}${t.waFooter}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waPhone = "919822994330"; 
+            const waURL = `https://wa.me/${waPhone}?text=${encodedMessage}`;
+
+            window.open(waURL, '_blank');
+        }
+
+        window.productStockStatus = {};
+
+        async function fetchStockStatus() {
+            try {
+                const res = await fetch('/admin/products/status');
+                const statuses = await res.json();
+                statuses.forEach(s => {
+                    window.productStockStatus[s.productId] = s.outOfStock;
+                });
+            } catch (err) {
+                console.error('Error loading stock status', err);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            await fetchStockStatus();
+            const savedLang = localStorage.getItem('portal_lang') || 'en';
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>

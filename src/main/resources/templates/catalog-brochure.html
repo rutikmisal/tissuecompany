@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RM Premium Tissue Industries - Product Catalog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: white;
+            color: #0f172a;
+        }
+
+        /* A4 Print Setup */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 0 auto;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .contact-details {
+            text-align: right;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20mm;
+            left: 20mm;
+            right: 20mm;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* Screen only wrapper for better viewing before print */
+        @media screen {
+            body { background: #f1f5f9; padding: 20px; }
+            .page { background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 10px; }
+            .print-btn {
+                display: block; width: 200px; margin: 0 auto 20px; padding: 10px;
+                background: #2563eb; color: white; text-align: center; border-radius: 5px;
+                text-decoration: none; font-weight: bold; cursor: pointer; border: none;
+            }
+        }
+
+        @media print {
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Save as PDF</button>
+
+    <div class="page">
+        <div class="header">
+            <div class="logo" style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="/images/logo.png" alt="RM Premium Tissue Industries Logo" style="height: 60px; width: auto; object-fit: contain;">
+                <span style="font-weight: 800; font-size: 1.4rem; color: #1e3a8a; font-family: inherit;">RM Premium Tissue Industries</span>
+            </div>
+            <div class="contact-details">
+                <strong>Sales & Support</strong><br>
+                +91 98765 43210<br>
+                sales@rmpremiumtissue.com<br>
+                www.rmpremiumtissue.com
+            </div>
+        </div>
+
+        <div class="title">Product Catalog & Pricing</div>
+        <div class="subtitle">Wholesale & Bulk Ordering Brochure - 2026</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Specifications</th>
+                    <th>Packaging</th>
+                    <th>MOQ</th>
+                    <th>Wholesale Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="product-name">Premium Facial Tissue</td>
+                    <td>2-Ply, 100% Virgin Pulp, Ultra Soft<br>Size: 20cm x 20cm</td>
+                    <td>100 Pulls / Box<br>40 Boxes / Carton</td>
+                    <td>10 Cartons</td>
+                    <td>$15.00 / Carton</td>
+                </tr>
+                <tr>
+                    <td class="product-name">Luxury Toilet Rolls</td>
+                    <td>3-Ply, Embossed, Rapid Disintegration<br>Weight: 150g / Roll</td>
+                    <td>10 Rolls / Pack<br>10 Packs / Bale</td>
+                    <td>20 Bales</td>
+                    <td>$18.50 / Bale</td>
+                </tr>
+                <tr>
+                    <td class="product-name">Kitchen Towels</td>
+                    <td>2-Ply, Highly Absorbent, Oil Resistant<br>Size: 22cm x 22cm</td>
+                    <td>2 Rolls / Pack<br>24 Packs / Carton</td>
+                    <td>15 Cartons</td>
+                    <td>$22.00 / Carton</td>
+                </tr>
+                <tr>
+                    <td class="product-name">Industrial Jumbo Rolls</td>
+                    <td>1-Ply, Heavy Duty, Recycled Blend<br>Length: 300 Meters</td>
+                    <td>1 Roll / Shrink Wrap<br>6 Rolls / Box</td>
+                    <td>50 Boxes</td>
+                    <td>$12.00 / Box</td>
+                </tr>
+                <tr>
+                    <td class="product-name">M-Fold Hand Towels</td>
+                    <td>1-Ply, Virgin Pulp, High Wet Strength<br>Size: 21cm x 23cm</td>
+                    <td>250 Sheets / Pack<br>16 Packs / Carton</td>
+                    <td>10 Cartons</td>
+                    <td>$16.00 / Carton</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px;">
+            <strong style="color: #1e3a8a;">Terms & Conditions:</strong>
+            <ul style="margin: 5px 0 0 0; padding-left: 20px; color: #475569;">
+                <li>Prices are exclusive of 18% GST.</li>
+                <li>Free pan-India shipping on orders above $500.</li>
+                <li>Delivery within 3-5 business days upon order confirmation.</li>
+                <li>To place an order, visit our portal or contact us via WhatsApp.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 RM Premium Tissue Industries. This document is system generated and does not require a physical signature.
+        </div>
+    </div>
+
+    <script>
+        // Auto-trigger print dialog when opened
+        window.onload = function() {
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
